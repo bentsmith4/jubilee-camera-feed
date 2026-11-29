@@ -4393,3 +4393,18 @@ Stage: J21_INCREMENTAL_REVIEW_COMPLETE / THREE_SUBSTANTIVE_PAPERS / DOUBLE_CHECK
 - **Scientific disposition:** No new Jubilee label, matched control, detection-equivalence result, predictive gain, production input or owner decision. Compact-JSON biological equivalence and provider-side actual billing remain blocked as previously recorded; wind optimization remains deferred. No production probability, weight, threshold, camera, cadence, schedule, acquisition, outreach, paid replay or financial action changed.
 
 Stage: EIGHT_READBACKS_DEDUPLICATED / EPA_1991_LOGGER_PARKED / EPA_PROFILE_DATE_ONLY_CONTEXT / ERDC_20240822_MASK_SERVICE_CLOCK_PENDING / EBIRD_NO_CONTROL_CREDIT / IMAGING_SONAR_METHOD_ONLY / 1984_MORTALITY_NOT_JUBILEE_LABEL / 20220710_WEATHER_VERIFICATION_ONLY / NO_NEW_LABEL_OR_CONTROL / NO_PREDICTIVE_GAIN / NO_PRODUCTION_CHANGE / NO_OWNER_ACTION / SILENT_SPECIALIST_RECEIPT.
+
+## J01 / J11 / J13 register integrity preparation — November 15, 2026
+
+Ben approved preparation through the existing Sensing engineering owner and PR #160, not merge, deployment or repository protection changes. Review base is main `952a467f9af03c17c0210a27979cdc72112c9d7a`; original #160 head `217c60464336709d222cf665c9f068d672ad3389`. The complete PR #186 November 14 Dawn receipt remains byte-identical. Existing #171/#187 register differences contain only mid-file additions, which must be appended after current main rather than inserted into its prefix. No historical loss is claimed.
+
+Prepared #160 verifies proposed merge parents, uses the trusted base checker, and permits initial installation only for PR 160 on the exact reviewed base with pinned unchanged checker bytes. Fourteen targeted offline tests pass, including real Git concurrent appends, rejected lost history, candidate checker replacement, absent refs/register, stale event base, UTF-8/NUL and first-install constraints. Hosted checks and independent review remain separate gates. The workflow itself remains a review-controlled trust boundary; this is not tamper-proof enforcement.
+
+The source inventory found six GitHub workflow direct-main publishers and the desktop publisher; complete external credential/writer inventory remains unverified. Enabling required PR/check/review protection now would block legitimate publication, including winter water-quality research. `docs/REGISTER_INTEGRITY.md` specifies the proposed configuration, append-only corrections and publisher/reviewer/administrative acceptance gates. No protection, publisher migration, production acquisition, paid call, deployment, probability/weight change or scientific acceptance is claimed. Keep shared seasonal-fixture repair in #187/shared owner path and external-observation adoption in #171.
+
+Stage: REGISTER_GUARD_PREPARED / OFFLINE_14_TESTS_PASS / HOSTED_CHECKS_PENDING / INDEPENDENT_REVIEW_PENDING / PUBLISHER_COMPATIBILITY_BLOCKS_ENFORCEMENT / OWNER_APPROVAL_REQUIRED_FOR_MERGE_AND_PROTECTIONS.
+
+
+## PR #160 preparation refresh — November 29, 2026
+
+Prepared only. The first-install base pin is refreshed to current main `30f3755b2fcd4497c68ab779325cb3ec891d8fba` with the original checker digest unchanged; this does not authorize merge or protection activation. The work register keeps all current-main bytes and appends the original PR receipt unchanged. The shared clock-fixture correction is already on main via PR #187. All independently governed workflow-review, direct-writer compatibility, exact-head hosted CI and separate approval gates remain. No publisher or production change.
