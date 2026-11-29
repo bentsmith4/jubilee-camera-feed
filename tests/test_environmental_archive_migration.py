@@ -127,6 +127,56 @@ class MigrationTests(unittest.TestCase):
         self.store.race = True
         self.assertEqual(self.mirror()['object_count'], 1)
 
+    def test_r2_locked_winner_must_pass_full_verification(self):
+        key = self.catalog['objects'][0]['object_key']
+        for outcome in ('verified', 'bad_compressed_hash', 'bad_raw_hash', 'missing', 'inaccessible'):
+            with self.subTest(outcome=outcome):
+                self.store = Store()
+
+                payload = {
+                    'verified': self.data,
+                    'bad_compressed_hash': gzip.compress(self.raw, mtime=1234),
+                    'bad_raw_hash': gzip.compress(self.raw.replace(b'42', b'43'), mtime=0),
+                }.get(outcome)
+
+                def locked_put(**kw):
+                    self.assertEqual(kw['Key'], key)
+                    self.assertEqual(kw['IfNoneMatch'], '*')
+                    self.assertEqual(kw['Body'], self.data)
+                    if payload is not None:
+                        self.store.objects[key] = payload
+                    if outcome == 'inaccessible':
+                        self.store.read_error = 'AccessDenied'
+                    raise StoreError('ObjectLockedByBucketPolicy')
+
+                with patch.object(self.store, 'put_object', side_effect=locked_put) as put, \
+                     patch.object(self.store, 'get_object', wraps=self.store.get_object) as get:
+                    if outcome == 'verified':
+                        self.assertEqual(self.mirror()['status'], 'ALL_OBJECTS_GET_VERIFIED')
+                    elif payload is not None:
+                        with self.assertRaises(ValueError):
+                            self.mirror()
+                        self.assertEqual(self.store.objects[key], payload)
+                    else:
+                        with self.assertRaises(StoreError) as caught:
+                            self.mirror()
+                        code = 'NoSuchKey' if outcome == 'missing' else 'AccessDenied'
+                        self.assertEqual(caught.exception.response['Error']['Code'], code)
+                    put.assert_called_once()
+                    self.assertEqual(get.call_count, 2)
+
+    def test_other_put_errors_are_not_treated_as_winners(self):
+        for code in ('409', 'Conflict', 'ConditionalRequestConflict', 'AccessDenied'):
+            with self.subTest(code=code):
+                with patch.object(self.store, 'put_object', side_effect=StoreError(code)) as put, \
+                     patch.object(self.store, 'get_object', wraps=self.store.get_object) as get:
+                    with self.assertRaises(StoreError) as caught:
+                        self.mirror()
+                    self.assertEqual(caught.exception.response['Error']['Code'], code)
+                    put.assert_called_once()
+                    get.assert_called_once()
+                    self.assertFalse(self.store.objects)
+
     def test_catalog_tampering_blocks_all_writes(self):
         self.catalog['objects'][0]['object_key'] = 'camera/latest.jpg'
         with self.assertRaisesRegex(ValueError, 'immutable object key'):

@@ -172,9 +172,11 @@ def mirror(root, catalog, client, bucket):
                                   ContentType='application/gzip', IfNoneMatch='*')
             except Exception as put_error:
                 code = getattr(put_error, 'response', {}).get('Error', {}).get('Code')
-                if code not in ('PreconditionFailed', '412'):
+                # R2 evaluates bucket locks before If-None-Match. Only the
+                # specific lock code (not generic 409) can be a competing create.
+                if code not in ('PreconditionFailed', '412', 'ObjectLockedByBucketPolicy'):
                     raise
-            # Includes the race-loser path. A conflicting object is never replaced.
+            # Read and verify the full winner. A conflicting object is never replaced.
             get_verified(client, bucket, entry)
     return dict(schema_version=1, status='ALL_OBJECTS_GET_VERIFIED',
                 verified_at_utc=datetime.now(timezone.utc).isoformat(),
