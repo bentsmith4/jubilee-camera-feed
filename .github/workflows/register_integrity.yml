@@ -48,7 +48,7 @@ jobs:
               origin = "trusted base"
           else:
               # First installation only. Any base movement requires explicit review.
-              if os.environ["PR_NUMBER"] != "160" or base != "952a467f9af03c17c0210a27979cdc72112c9d7a":
+              if os.environ["PR_NUMBER"] != "160" or base != "30f3755b2fcd4497c68ab779325cb3ec891d8fba":
                   raise SystemExit("Base checker absent; installation review required")
               source = git("show", merge + ":" + checker)
               if hashlib.sha256(source).hexdigest() != "5170628871f15e907380b2f6d4590a3a5daf30219224176fafee5b3e4532bdc7":

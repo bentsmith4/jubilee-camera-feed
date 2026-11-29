@@ -6,7 +6,7 @@ Prepared under Ben's November 15, 2026 direction in existing PR #160. Not merged
 
 The checker requires the complete event-base register as an exact byte prefix, valid UTF-8, no NUL and newline-separated appends. The workflow verifies the proposed merge's two parents against the event base/head, logs commit and register blob identities, and executes the BASE checker in isolated Python. Missing refs/registers and identity mismatches fail closed. A candidate checker cannot approve its own history loss.
 
-First installation has no base checker. Only PR 160 on reviewed base `952a467f9af03c17c0210a27979cdc72112c9d7a` can use candidate checker SHA-256 `5170628871f15e907380b2f6d4590a3a5daf30219224176fafee5b3e4532bdc7`. The checker is unchanged from original #160. Any pre-installation base movement requires inspection and an explicit pin update in this PR. There is no generic fallback. After installation, checker changes affect subsequent PRs after review and merge.
+First installation has no base checker. Only PR 160 on inspected first-install base `30f3755b2fcd4497c68ab779325cb3ec891d8fba` can use candidate checker SHA-256 `5170628871f15e907380b2f6d4590a3a5daf30219224176fafee5b3e4532bdc7`. The checker is unchanged from original #160. Any pre-installation base movement requires inspection and an explicit pin update in this PR. There is no generic fallback. After installation, checker changes affect subsequent PRs after review and merge.
 
 The workflow itself is still modifiable by a PR. This is not tamper-proof external enforcement: independent safeguard-change review remains essential. The integration tests run the actual embedded workflow program against temporary Git repositories; the bootstrap test substitutes only its synthetic fixture SHA in the test process. A passing configuration regression does not prevent workflow tampering.
 
@@ -38,7 +38,7 @@ Proposed CODEOWNERS coverage: `.github/workflows/**`, `tools/check_register_appe
 
 ## Publisher compatibility blocks activation
 
-Source inspected at main `952a467f9af03c17c0210a27979cdc72112c9d7a`:
+Source initially inspected at main `952a467f9af03c17c0210a27979cdc72112c9d7a`; November 29 static readback at `30f3755b2fcd4497c68ab779325cb3ec891d8fba` confirmed the same six workflow publication paths. Credential identities and enforced compatibility remain unverified:
 
 | Existing producer | Publication path | Credential evidence |
 |---|---|---|
@@ -64,3 +64,7 @@ Do not enable PR/check/review requirements yet: these direct writers do not obta
 5. Validate blocking/acceptance behavior in isolation, without destructive production test changes. After an approved merge/activation, read back installed code and effective enforcement separately.
 
 A queued assignment, green check or merged PR is not evidence of enforceable protection.
+
+## November 29 preparation refresh
+
+The first-install pin and its test fixture now identify main `30f3755b2fcd4497c68ab779325cb3ec891d8fba`. Original checker bytes, isolation, workflow permissions and fail-closed installation behavior are unchanged. The shared November clock fixture is inherited from merged PR #187; no duplicate fixture edit. This refresh is non-enforcing; a green check cannot establish independent review, enforceability, publisher compatibility, or approval.

@@ -12,7 +12,7 @@ CHECKER = (ROOT / 'tools/check_register_append.py').read_bytes()
 REGISTER = 'model_data/MODEL_WORK_REGISTER.md'
 WORKFLOW = (ROOT / '.github/workflows/register_integrity.yml').read_text()
 PROGRAM = textwrap.dedent(WORKFLOW.split("          python -I - <<'PYTHON'\n", 1)[1].split('          PYTHON', 1)[0])
-BOOTSTRAP_BASE = '952a467f9af03c17c0210a27979cdc72112c9d7a'
+BOOTSTRAP_BASE = '30f3755b2fcd4497c68ab779325cb3ec891d8fba'
 
 
 class RegisterWorkflowTest(unittest.TestCase):

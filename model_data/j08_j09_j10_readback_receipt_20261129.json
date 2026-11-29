@@ -1,0 +1,125 @@
+{
+  "schema": "jubilee_research_readback_receipt/v1",
+  "stable_id": "J08-J09-J10-READBACK-20261129",
+  "generated_at_utc": "2026-11-29T16:17:40Z",
+  "purpose": "Deduplicated incorporation of newly supplied specialist readback summaries into the existing J08/J09/J10/J18 evidence lanes. Missing local note files were not reconstructed, and completed source retrievals were not repeated.",
+  "evidence": [
+    {
+      "lane": "J09",
+      "source": "1991 EPA supplemental DataSonde locator",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-29/11-08-12Z-EMAP-readback.md",
+      "verified_scope": "LA91LS05 and LA91LS04 appear in the August 20-21 group field log.",
+      "status": "PARKED_ORIGINAL_LOGGER_EVIDENCE_MISSING",
+      "guardrails": [
+        "No public raw logger record, station-specific clock, sensing height or quality-control record was verified.",
+        "Do not confuse LS05 with LR05.",
+        "Do not treat profile or aggregate data as overnight records.",
+        "Reopen only for a genuinely new original source; no repeat search or outreach."
+      ]
+    },
+    {
+      "lane": "J09",
+      "source": "EPA profile exact-coordinate crosswalk",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-28/23-08-12Z-EPA-readback.md",
+      "verified_scope": "UID 1786 is 3.908 km from the Point Clear station; the cited 4.81 mg/L value is a date-only measurement at 2.2 m sample depth, not a current observation. Adjacent index visits within 39 m include pronounced 2015/2020 gradients and within-visit intercast differences.",
+      "status": "REGIONAL_DATE_ONLY_DEPTH_CONTEXT",
+      "guardrails": [
+        "Retain sample depth separately from total depth, coordinates, quality control and index/revisit status.",
+        "No cast clock, near-pier ground truth, local instrument height, persistence, prevalence, event label or forecast gain.",
+        "ERDC service-age gating remains required for timed work.",
+        "The closer current-measurement gap remains open; do not repeat the EPA download."
+      ]
+    },
+    {
+      "lane": "J08",
+      "source": "1950 Eastern Shore geometry guard",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-29/05-08-12Z-shoreline-readback.md",
+      "verified_scope": "NOAA sheet T-5529 uses 1934 photography; Daphne T-10983 and Fairhope T-10984 use 1957 imagery with 1961 field edits after federal Fly Creek dredging.",
+      "status": "GEOMETRY_CONTEXT_ONLY",
+      "guardrails": [
+        "No exact event boundary, modern camera binding, inferred event hour or tide phase.",
+        "Use only for a specific date-sensitive landmark question.",
+        "Do not repeat the search or register a new action absent that question."
+      ]
+    },
+    {
+      "lane": "J10/J18",
+      "source": "Fairhope ACBS eBird bounded observation-effort check",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-28/11-08-12Z-ebird-readback.md",
+      "verified_scope": "No August 29-30, 2026 row appeared in the returned 200-row listing, and none of the listed starts was between 02:00 and 06:00 local.",
+      "status": "NO_CORROBORATION_OR_CONTROL_CREDIT",
+      "guardrails": [
+        "Absence from the bounded listing is not evidence of biological absence.",
+        "Nearby comment pages were interstitials and add no readable observation evidence.",
+        "Do not repeat or widen without new contemporaneous evidence."
+      ]
+    },
+    {
+      "lane": "J10/J18",
+      "source": "Imaging-sonar biological-coverage method reference",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-28/05-08-12Z-sonar-readback.md",
+      "verified_scope": "Method reference only; no authorized local original feed was verified.",
+      "status": "PARKED_LOCAL_EVIDENCE_MISSING",
+      "guardrails": [
+        "Any future local use requires unbaited tracks, native clock, tide-specific surveyed footprint, accepted minutes, local near-bed and target-class visibility, and independent overlap.",
+        "Tags, reef rasters and passive sound are not biological observation coverage.",
+        "Unqualified empty footage remains UNKNOWN.",
+        "No repeat discovery, equipment, spending, outreach or paid replay."
+      ]
+    },
+    {
+      "lane": "J08",
+      "source": "1984 Eastern Shore manual mortality/date-provenance exercise",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-27/23-08-12Z-mortality-readback.md",
+      "verified_scope": "Point Clear June 19, 1984 and Battles Wharf June 22, 1984 are retained as documented mortality reports; source independence is unverified and Jubilee outcome remains unknown.",
+      "status": "MORTALITY_CONTEXT_NOT_JUBILEE_LABEL",
+      "guardrails": [
+        "Keep the misdated Weeks Bay article out of the 2026 event ledger.",
+        "Compare only with the existing live 2025 Fairhope source and do not score, add controls, alter alerts or invoke paid calls."
+      ]
+    },
+    {
+      "lane": "J10",
+      "source": "July 10, 2022 bay-mouth outflow weather replay",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-28/17-08-12Z-wind-plume-readback.md",
+      "verified_scope": "The eligible pre-cutoff operational HRRR 00Z run places easterly wind in later hourly slots than observed even though its Dauphin-sector count matches.",
+      "status": "WEATHER_VERIFICATION_ONLY",
+      "guardrails": [
+        "No Point Clear transfer, biological label, score, model retuning or repeat replay.",
+        "Keep registered Ralston MAT observational salinity, derived exchange and simulation outputs distinct.",
+        "Do not download the full archive unless an existing comparison requires it."
+      ]
+    },
+    {
+      "lane": "J09",
+      "source": "ERDC Relic Shell August 22, 2024 service-age acceptance gate",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-27/11-08-12Z-oxygen-readback.md",
+      "verified_scope": "The previously retained public rows identify one August 22, 2024 candidate, but the processed mask and station service-clock evidence needed to apply the report's three-day oxygen gate were not available in the current retained repository or accessible local notes.",
+      "status": "PENDING_PROCESSED_MASK_AND_SERVICE_CLOCK",
+      "bounded_check": {
+        "official_entity": "https://erdc-library.erdc.dren.mil/entities/publication/0d2123a8-dc69-42b7-9267-354130d06e83",
+        "result": "The public entity-page read returned only a verification interstitial. It could not verify the report links, processed mask, service clocks or August 22 quality acceptance.",
+        "inference": "NONE"
+      },
+      "guardrails": [
+        "Do not accept or reject August 22 from missing mask/service evidence.",
+        "Do not repeat the raw payload retrieval or attempt nonpublic access.",
+        "The raw June 12, 2024 and July 17, 2025 event-day readings remain excluded by the already-verified three-day post-service gate.",
+        "No live availability, shoreline attribution, Jubilee label or forecast use."
+      ],
+      "next_action": "Reopen only if the already-public processed mask and service clocks become directly accessible through the established source; otherwise retain PENDING."
+    }
+  ],
+  "cross_cutting_disposition": {
+    "new_jubilee_label": false,
+    "new_matched_control": false,
+    "new_detection_equivalence": false,
+    "new_forecast_skill": false,
+    "new_production_input": false,
+    "production_weight_change": false,
+    "schedule_or_camera_change": false,
+    "outreach_or_spend": false,
+    "owner_action_required": false,
+    "priority_result": "Eight new readback summaries were deduplicated into existing lanes. The only timed oxygen candidate remains PENDING because the necessary processed mask and service-clock evidence could not be verified; no scientific or production inference was made."
+  }
+}
