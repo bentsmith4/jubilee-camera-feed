@@ -4393,3 +4393,31 @@ Stage: J21_INCREMENTAL_REVIEW_COMPLETE / THREE_SUBSTANTIVE_PAPERS / DOUBLE_CHECK
 - **Scientific disposition:** No new Jubilee label, matched control, detection-equivalence result, predictive gain, production input or owner decision. Compact-JSON biological equivalence and provider-side actual billing remain blocked as previously recorded; wind optimization remains deferred. No production probability, weight, threshold, camera, cadence, schedule, acquisition, outreach, paid replay or financial action changed.
 
 Stage: EIGHT_READBACKS_DEDUPLICATED / EPA_1991_LOGGER_PARKED / EPA_PROFILE_DATE_ONLY_CONTEXT / ERDC_20240822_MASK_SERVICE_CLOCK_PENDING / EBIRD_NO_CONTROL_CREDIT / IMAGING_SONAR_METHOD_ONLY / 1984_MORTALITY_NOT_JUBILEE_LABEL / 20220710_WEATHER_VERIFICATION_ONLY / NO_NEW_LABEL_OR_CONTROL / NO_PREDICTIVE_GAIN / NO_PRODUCTION_CHANGE / NO_OWNER_ACTION / SILENT_SPECIALIST_RECEIPT.
+
+# J08 time-of-day evidence assessment — October 14, 2026
+
+Existing Research & Calibration owner; Jubilee Dot coordination retained. [Assessment of all 16 events](J08_TIME_OF_DAY_ASSESSMENT_20261014.md) partitions 14 with morning/predawn support (12 source/report timing; two relayed/summary timing), one afternoon–evening–night event (1950), and one clock-unknown event (August 26, 1971). This is not an onset distribution, population frequency or forecast hit rate. June 2024 morning activity recovered from the existing direct-interview source; canonical event_history unchanged.
+
+Read-only PointClearPC checks around 07:50–07:52 CDT verify one running capture task, two disabled predecessors and installed coordinator/entrypoint hashes matching reviewed repository code. Canonical sensing continues outside dawn; near-live is a separate corroborative product. Four cloud roles remain enabled; Sensing recurrence omits 10–16 CT, while Dawn Brief is configured for 06:53:57 CT today. Current outlook explicitly lacks intraday validity bounds. Therefore 1950 demonstrates a dawn-only scope limitation, not a proven camera failure or missed forecast. Detailed limitations, evidence strength, priority timing research and lead-time/control requirements are in the report.
+
+Dot handoff: consume under J08/J10/J01/J11 without duplicating research or changing ownership. Native `/dots/home` access returned signed-out 404; acknowledgment of this new report is PENDING. Existing October 13 acknowledgments remain valid for their earlier scope. Repository proposal is not native Dot acceptance or merge. No probability, weight, camera, cadence, threshold, UNKNOWN, forecast-binding, production or 9 PM gate change; no outreach, paid analysis or new scheduler.
+
+
+## J08 / PR #91 timing reconciliation — October 21, 2026
+
+Stage: RESEARCH UPDATED ON EXISTING DRAFT / REVIEW PENDING; no production change. Existing Research & Calibration owner, J10 controls and J01/J11 target interpretation retained. [Updated assessment](J08_TIME_OF_DAY_ASSESSMENT_20261014.md) reconciles all 19 canonical IDs at main `afe0d8a07a11f3c210d726f528a334c2982ae97a`, history blob `3136551b849d30b0c1cb65679fa61ec5254e73b0`.
+
+PR #125 is verified MERGED October 21 at `f1a704acd9f43460aa7ad186c803f1bc03c9fe82`. This supersedes the earlier admission proposal's “main remains 16” status; its original review text remains historical. All three additions retain research-only, zero weight and calibration-ineligible flags. August 6 Point Clear and August 7 Daphne are still uncounted observation-only records.
+
+Current period partition: **15 morning/predawn-supported (13 source/report, two relayed/summary), three nonmorning/multi-period, one clock-unknown = 19**. June 13 explicitly says early Friday morning; uncertain exact timing does not erase coarse morning support. June 14 supplies qualitative afternoon/about-dark/night evidence. August 5–6 supplies evening/overnight/next-day continuity; 03:00 cumulative catch is not cessation or an exact onset bound. One episode, not separate dates counted twice. All historical clock offsets remain unasserted.
+
+The additions strengthen a substantive evening/overnight validation gap: dawn-only evaluation cannot establish earlier evening/overnight coverage. Existing outside-dawn sensing is not disproved. The October 21 00:06 low-detectability/reflection receipt reinforces the need to assess usable biology rather than capture success; it establishes no event miss. No predictive improvement, population time distribution, forecast hit rate or camera sensitivity is measured. No event is established as ready for exact-onset skill scoring by this review.
+
+Next review gates within existing ownership: specify research target and intraday validity; audit retained modern evening/overnight positive evidence, sampled visibility and matched controls; require available-at inputs, episode/source-aware holdouts and separate detection/nowcast/lead-time scoring. No newly invented exact times, clean negatives, environmental joins or paid replay.
+
+Prior native Dot consumption of the original 16-event report is VERIFIED by the October 14 register receipt and remains complete. Consumption of this revised 19-event report is UNVERIFIED, not inferred from this write. Reuse PR #91 and this register; no duplicate analysis, scheduler, ledger or outreach. Only the report and register change relative to the incorporated main snapshot. PR remains draft; review/merge/deployment are not claimed. Production probabilities, weights, thresholds, six cameras, cadence/schedules, alerts, UNKNOWN and the 9 p.m. Central gate are unchanged.
+
+
+## J08 / PR #91 integration refresh — November 29, 2026
+
+The accompanying October 21 timing breakdown is a historical ledger snapshot (15 morning/predawn-supported, three nonmorning/multi-period, one clock-unknown), not a current date-specific denominator or a forecast score. Main's November 25 St. John correction supersedes the August 5, 2024 event-date association: occurrence provenance and the stable ID are retained, the event date is unresolved, and 07:18 is a receipt clock, not onset. Do not join that row to a dated environment, control or scoring denominator. Main still has 18 dated positives plus one confirmed event without an accepted date. No new onset time, label, weight, adoption, or production change. Existing Research review and hosted checks remain pending on the refreshed head.
