@@ -4393,3 +4393,23 @@ Stage: J21_INCREMENTAL_REVIEW_COMPLETE / THREE_SUBSTANTIVE_PAPERS / DOUBLE_CHECK
 - **Scientific disposition:** No new Jubilee label, matched control, detection-equivalence result, predictive gain, production input or owner decision. Compact-JSON biological equivalence and provider-side actual billing remain blocked as previously recorded; wind optimization remains deferred. No production probability, weight, threshold, camera, cadence, schedule, acquisition, outreach, paid replay or financial action changed.
 
 Stage: EIGHT_READBACKS_DEDUPLICATED / EPA_1991_LOGGER_PARKED / EPA_PROFILE_DATE_ONLY_CONTEXT / ERDC_20240822_MASK_SERVICE_CLOCK_PENDING / EBIRD_NO_CONTROL_CREDIT / IMAGING_SONAR_METHOD_ONLY / 1984_MORTALITY_NOT_JUBILEE_LABEL / 20220710_WEATHER_VERIFICATION_ONLY / NO_NEW_LABEL_OR_CONTROL / NO_PREDICTIVE_GAIN / NO_PRODUCTION_CHANGE / NO_OWNER_ACTION / SILENT_SPECIALIST_RECEIPT.
+
+
+## J09 original metadata recovery audit — October 21, 2026
+
+Stage: RESEARCH AUDITED / DRAFT REVIEW / NO SCIENTIFIC PROMOTION. Existing Research acceptance, Sensing collection and Jubilee Dot coordination retained. Current register, PR #122 discussion, open Middle Bay PR search, source-quality/native audits, September 18 geometry research, AGENTS and pilot charter checked before work; no newer open metadata-recovery PR found.
+
+Original NOAA submission XML, both archived correspondence files and journal were compared with current DISL ARCOS download/station pages and the native audit. Current DISL downloadable outputs explicitly use UTC, but no export-lineage evidence ties that convention to the original 2019 NOAA hydrographic file. The already recorded approximately 1 m above-bottom geometry describes a 2021 deployment, not an authenticated 2019 mounting. Archived provider correspondence establishes psi gauge only; neither depth nor clock gates close. Hourly metadata versus native nominal half-hour records remains unresolved.
+
+Independent source-hash replay: 354,363 bytes, SHA-256 `49e04d4903d6f6edc4f6bbbc91e9b7e81a6c6ed560318a0621d1d9c454c5e7fb`, 4,409 rows, 100 nominal dates, 78 dates with 48 records, 439 DO concentrations below 2 mg/L. All oxygen QC flags are native 3; six Water Height flags are bad (1). No invented samples or pressure-to-bed conversion. Existing 22 focused J09 tests passed. No runtime code was changed; tests establish preservation of gates, not scientific qualification.
+
+Receipt: `model_data/j09_middle_bay_metadata_recovery_20261021.json`. Newly UTC/depth-qualified rows **0**, total qualified rows **0**. All 4,409 remain usable only for qualified native-source descriptive statistics, excluded from time/depth-aligned features, bottom-water claims, Jubilee labels and production forecasting. Low DO alone is not event evidence.
+
+Specific next evidence: dated 2019 station 188 logger/sonde clock configuration (including daylight saving, corrections and 2400 semantics), deployment/service logs tied to instrument serial number and mounting changes, depth/datum and height-above-bed mapping, logger sampling/averaging/export program, Water Height definition/calibration, and contemporaneous availability records. Current DISL Data Architect Pat David and ARCOS Lead Technician Cameron Tyler are the appropriate record custodians; Josh Goff supplied the original pressure clarification. NOAA accession support can check omitted attachments or later amendments. Bounded Hotmail searches found no direct DISL provider thread; this is not institution-wide outreach clearance. No outreach sent. Preserve the owner repeat-email rule.
+
+No source receipt, original audit, registry, production weight, probability, threshold, camera, cadence, schedule, UNKNOWN policy or 9 p.m. Central notification restriction changed. Draft review is not merge or deployment.
+
+
+## J09 / PR #126 integration refresh — November 29, 2026
+
+The attached October 21 metadata audit is historical descriptive evidence only. The dated 2019 logger clock/timezone and serial-linked mounting, depth/datum and sampling/export lineage remain unverified; no UTC/depth-qualified rows or production feature are admitted. The already-sent October 22 institutional request is recorded in PR #126 comment 6356682146 and on main; this entry is not clearance for more outreach. Existing Research review and hosted checks remain pending on the refreshed head.
