@@ -1,0 +1,167 @@
+{
+  "schema": "jubilee_research_checkpoint_receipt/v1",
+  "stable_id": "J04-J08-J09-J10-CHECKPOINT-20261201",
+  "generated_at_utc": "2026-12-01T15:41:38Z",
+  "base_main": "30f3755b2fcd4497c68ab779325cb3ec891d8fba",
+  "purpose": "Record the December 1 natural WQP checkpoint, exact-head independent reviews of PRs 91 and 126, and bounded incorporation of newly supplied source-register and validation-design readbacks. Completed retrievals and solved checks were not repeated.",
+  "j04_natural_wqp": {
+    "workflow": ".github/workflows/water_quality_ingest.yml",
+    "workflow_id": 350875769,
+    "expected_slot_utc": "2026-12-01T11:17:00Z",
+    "checked_at_utc": "2026-12-01T15:33:00Z",
+    "status": "PENDING_NOT_OBSERVED",
+    "evidence": "The public workflow-run listing contained no December 1 run. The latest schedule event remained successful run 45488085316 from November 24; the latest workflow event remained successful push run 45650753923 from November 25.",
+    "baseline": {
+      "normalized_rows": 7794,
+      "newest_sample_year": 2025,
+      "raw_and_normalized_lineage": "November 25 verified baseline retained; exact blob identities already recorded in the supplied J04 readback."
+    },
+    "guardrails": [
+      "Not observed is not a failure or acceptance.",
+      "No duplicate dispatch or manual run.",
+      "After a natural completion, separately verify trigger, ancestry, tests, provider pulls, artifact, publication lineage, raw gzip identity, normalized multiset and newest sample date.",
+      "PR 142 storage migration gates remain separate."
+    ]
+  },
+  "pull_request_reviews": [
+    {
+      "pr": 91,
+      "head": "41adac3dcaa2ce0819e65758451c76e7ef790023",
+      "base": "30f3755b2fcd4497c68ab779325cb3ec891d8fba",
+      "hosted_run": 46318500037,
+      "hosted_result": "offline-validation success",
+      "register_prefix": {
+        "base_bytes": 1136363,
+        "append_bytes": 5466,
+        "exact_prefix_preserved": true
+      },
+      "review_comment": "https://github.com/bentsmith4/jubilee-camera-feed/pull/91#issuecomment-7316335219",
+      "disposition": "CONDITIONAL_PASS_RESEARCH_DOCUMENTATION_KEEP_DRAFT",
+      "limits": [
+        "The 19-event timing table is a historical inventory snapshot, not a current dated denominator or forecast score.",
+        "The St. John occurrence stays date-unresolved; 07:18 is message receipt, not onset, and the row is excluded from dated joins and scoring.",
+        "No exact-onset eligible case, clean negative, environmental join or predictive gain is established.",
+        "Merge, deployment and native Dot consumption of the revision remain unverified and unauthorized."
+      ]
+    },
+    {
+      "pr": 126,
+      "head": "56ff31e91f1b6c44a8147d9f7dc4bd0c744be5e7",
+      "base": "30f3755b2fcd4497c68ab779325cb3ec891d8fba",
+      "hosted_run": 46339646193,
+      "hosted_result": "offline-validation success",
+      "register_prefix": {
+        "base_bytes": 1136363,
+        "append_bytes": 3466,
+        "exact_prefix_preserved": true
+      },
+      "review_comment": "https://github.com/bentsmith4/jubilee-camera-feed/pull/126#issuecomment-7316340376",
+      "disposition": "CONDITIONAL_PASS_SOURCE_QA_DOCUMENTATION_KEEP_DRAFT",
+      "limits": [
+        "The 2021 approximately 4 m / 1 m above-bed description is planned instrument depth, not 2019 geometry or proof of installation.",
+        "The reproduced +6 hour alignment across 1,874 winter timestamps is timestamp-lineage evidence only; logger timezone, summer EXO clock, issue-time availability and sensor height remain unresolved.",
+        "Discordant oxygen units remain unresolved; no concentration conversion or physical interpretation is accepted.",
+        "The July 3 seven-key deployment-boundary exclusion is conservative; no recovery episode or clean negative is inferred.",
+        "Combined UTC/depth-qualified rows remain zero; no rerun of solved checks, outreach or production admission."
+      ]
+    }
+  ],
+  "pr_status_reuse": [
+    {
+      "pr": 160,
+      "head": "3b396a48a64949699e2b78557dd9577aca9ba159",
+      "verified_hosted_runs": [46318929068, 46318929076, 46318929069],
+      "status": "HOSTED_CHECKS_PASS_INDEPENDENT_REVIEW_AND_PUBLISHER_GATES_RETAINED",
+      "guardrail": "Do not treat passing append-integrity, Runtime, Windows or Research checks as protection activation, publisher compatibility or scientific validation."
+    },
+    {
+      "pr": 142,
+      "head": "4ee8f78ed38331d9823c7ae0a666f337e269a1c2",
+      "status": "OFFLINE_ONLY_R2_LOCK_RACE_CORRECTION_19_FOCUSED_TESTS_REPORTED_PASS_KEEP_DRAFT",
+      "guardrail": "Do not exercise live storage, repeat unchanged tests, hydrate the desktop or reset migration, cost, history, lineage or authorization gates."
+    }
+  ],
+  "source_register_deltas": [
+    {
+      "lane": "J09",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-29/17-08-12Z-USGS-readback.md",
+      "finding": "USGS 3871 and 3861 are co-dated pressure/depth locators associated with the parked EPA LA91LS05/04 lead.",
+      "status": "ATTACHED_CONTEXT_ONLY",
+      "limits": "Not currents, oxygen, station clock, sensing height, QA or a new overnight record. ERDC remains first for timed oxygen; no repeat 1991 search without a new original EPA logger payload."
+    },
+    {
+      "lane": "J08",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-30/00-08-12Z-island-readback.md",
+      "finding": "A Landsat scene and Grants Pass field date are retained beside the existing 1977 Billy Goat Hole date/place leads.",
+      "status": "OFF_FOOTPRINT_REGIONAL_CONTEXT_ZERO_WEIGHT",
+      "limits": "Neither corroborates biology or supplies exact tide hours; no repeat retrieval absent a specific geometry/optics question or genuine biological clock and native rows."
+    },
+    {
+      "lane": "J09",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-30/15-08-12Z.md",
+      "finding": "The November 5 GCOOS panel describes a three-state monitoring network with a June 2027 installation/reporting target.",
+      "status": "DATED_2027_PUBLIC_SOURCE_PROSPECT_NOT_ACTIVE_FEED",
+      "limits": "Network instruments and hosting are program context, not verified Alabama stations or delivery. Reuse the existing May 18-24, 2027 bounded public sweep; require coordinates, near-bed geometry/datum, units, cadence, uptime/QC, latency and archive/live lineage before candidacy."
+    },
+    {
+      "lane": "J09",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-30/21-08-12Z.md",
+      "finding": "Auburn/UC Davis documents a planned low-cost real-time Alabama monitoring network and public-facing intent; a probable award locator and 20-site scope do not establish a station inventory.",
+      "status": "PUBLIC_FEED_PROSPECT_NOT_STATION_INVENTORY",
+      "limits": "Use the same May 18-24 bounded provider/catalog sweep. Require Eastern Shore placement, above-bed geometry, collection versus release time, latency, cadence, QC and predawn relevance before any sample."
+    },
+    {
+      "lane": "J09/J08",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-30/22-08-12Z.md",
+      "finding": "Point Clear Reef instrument provision and weaker Battles Wharf Reef funding are named Eastern Shore prospects; a 1971 Point Clear Reef oyster-mortality interval is contextual to the already documented 1971 hypoxia episode.",
+      "status": "MAY_2027_PUBLIC_SWEEP_PROSPECT_AND_CONTEXTUAL_MORTALITY",
+      "limits": "Funding does not establish activation, dates, geometry or public data. Generic reef coordinates and USCG markers are not instrument positions. Do not increment events or treat mortality as independent confirmation."
+    }
+  ],
+  "validation_design_deltas": [
+    {
+      "lane": "J09/J10",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-30/14-08-12Z.md",
+      "finding": "AQUAVIEW is retained as an external validation-method example only.",
+      "rule": "Keep actual elapsed horizons and explicit UNKNOWN outcomes through missing oxygen or an unobserved right edge; include a contiguous observed transition sanity control; purge held-out future-dependent training labels; freeze thresholds before test."
+    },
+    {
+      "lane": "J10",
+      "receipts": [
+        "/agent_notes/dreamer_runs/heartbeat/2026-11-30/16-08-12Z-NDFD-readback.md",
+        "/agent_notes/dreamer_runs/heartbeat/2026-11-30/17-08-12Z-comparator-readback.md"
+      ],
+      "finding": "Original NDFD/NOAA inputs now support bounded 2018, 2020 and August 29, 2026 feasibility fixtures with explicit archive, reference, valid-time and half-open-window semantics.",
+      "status": "INPUT_RECONSTRUCTION_FEASIBILITY_ONLY",
+      "limits": "The provisional 2018 4/5, 2020 Point Clear 3/5 and 2026 5/5 selected-rule reconstructions are not event scores or a panel. August 29, 2026 outcome remains UNKNOWN; do not use event-selected fixtures for skill estimation."
+    },
+    {
+      "lane": "J09/J10",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-30/18-08-12Z.md",
+      "finding": "A spring 1973 regional oxygen-depletion report without observed Jubilee-type activity lacks matched shoreline observation effort.",
+      "status": "BIOLOGICAL_OUTCOME_UNKNOWN",
+      "limits": "Keep storm/drizzle distinct from lagged upstream discharge; do not promote regional discharge or oxygen without independent transport, shoreline and outcome validation. Tested river features remain zero weight."
+    },
+    {
+      "lane": "J08/J10",
+      "receipt": "/agent_notes/dreamer_runs/heartbeat/2026-11-30/19-08-12Z.md",
+      "finding": "A circa-1978 pseudonymous big-pier recollection stays at year precision. June 12, 2024 Zundel and Point Clear benchmarks share one original NOAA grid cell; the 05:15 direct sighting south of Grand Hotel remains distinct from the later off-Zundel report.",
+      "status": "HISTORICAL_LEAD_PARKED_AND_PROVISIONAL_INPUT_FIXTURE",
+      "limits": "Do not join the 1978 recollection to July oxygen surveys. The June 2024 3/5 result is input reconstruction only; exclude the 11:00 UTC endpoint from four half-open wind hours."
+    }
+  ],
+  "cross_cutting_disposition": {
+    "new_jubilee_label": false,
+    "new_matched_control": false,
+    "new_detection_equivalence": false,
+    "new_forecast_skill": false,
+    "production_change": false,
+    "outreach_or_spend": false,
+    "owner_action_required": false,
+    "next_actions": [
+      "Observe the delayed December 1 WQP slot on the existing cadence without dispatching a duplicate.",
+      "Retain PRs 91 and 126 as reviewed drafts until the existing owner authorizes one-at-a-time integration and append ancestry is refreshed.",
+      "Reuse the May 18-24, 2027 public-source sweep for the three monitoring prospects; create no separate task."
+    ]
+  }
+}
