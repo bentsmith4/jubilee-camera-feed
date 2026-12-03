@@ -1,0 +1,90 @@
+{
+  "schema": "jubilee_research_checkpoint_receipt/v1",
+  "stable_id": "J04-J21-CHECKPOINT-20261203",
+  "generated_at_utc": "2026-12-03T15:54:55Z",
+  "base_main": "b614e12466e860a25447800d92fbc41e2ccfe958",
+  "purpose": "Close the delayed December 1 natural WQP checkpoint and prepare the incremental December 4 Friday science handoff without duplicate dispatch, production sensing, paid calls, outreach or a new report.",
+  "j04_natural_wqp": {
+    "expected_slot_utc": "2026-12-01T11:17:00Z",
+    "run_id": 46845968069,
+    "job_id": 143338197411,
+    "event": "schedule",
+    "workflow": "Water quality ingest and backtest",
+    "workflow_file": ".github/workflows/water_quality_ingest.yml",
+    "head_sha": "770b2846babda6506536bd89495227de7209a1dc",
+    "started_at_utc": "2026-12-02T08:56:05Z",
+    "completed_at_utc": "2026-12-02T08:58:47Z",
+    "timing_disposition": "DELAYED_NATURAL_SCHEDULE_RUN_NOT_FAILURE_AND_NOT_MANUAL_DISPATCH",
+    "conclusion": "PASS_NATURAL_RESEARCH_INGEST_RECOVERY_NO_DATA_FRESHNESS_GAIN",
+    "checks": {
+      "workflow_result": "success",
+      "checkout_tests_ingest_diagnostic_artifact_and_persist": "all passed",
+      "artifact_id": 15587481922,
+      "artifact_name": "jubilee-water-quality-29",
+      "artifact_size_bytes": 1157901,
+      "artifact_digest": "sha256:92e1f6ec080225e5d63ae4dfba39973f2570981220ac4dc8aa0c6f0f8a789b75",
+      "published_commit": "b614e12466e860a25447800d92fbc41e2ccfe958",
+      "published_parent": "770b2846babda6506536bd89495227de7209a1dc",
+      "published_at_utc": "2026-12-02T08:58:43Z",
+      "manifest_status": "complete",
+      "production_action": "NO_CHANGE",
+      "normalized_rows": 7794,
+      "stations": 9,
+      "providers_ok": 2
+    },
+    "raw_archives": [
+      {
+        "source_id": "WQP_ADEM_BEACH",
+        "uncompressed_sha256": "56327e4606271af8aeead0e598288cfad92787c761efcb864d94aca8f534d78b",
+        "rows_including_header": 3417,
+        "latest_sample_date": "2025-12-01",
+        "sorted_row_multiset_sha256": "0113874bec9e8516ef54c0303f622bc581022624b6b930493d348f17842c9b02"
+      },
+      {
+        "source_id": "WQP_ALABAMA_WATER_WATCH_MAGNOLIA",
+        "uncompressed_sha256": "0e9ec0ad92c420114048b56709451745688e59e6c4d0fe4018126c2d55dea02b",
+        "rows_including_header": 4377,
+        "latest_sample_date": "2025-12-22",
+        "sorted_row_multiset_sha256": "ee78cc66b8865a678154f5f6f86f185317840207496c453e510958c3c0321276"
+      }
+    ],
+    "comparison_with_2026_11_25_baseline": {
+      "raw_byte_identity_changed": true,
+      "row_order_changed": true,
+      "sorted_row_multisets_identical": true,
+      "normalized_row_count_changed": false,
+      "new_2026_samples": 0,
+      "predictive_gain": "NOT_MEASURED"
+    },
+    "guardrails": [
+      "New gzip or byte identity is not new scientific content when the normalized multiset is unchanged.",
+      "The successful natural run resolves the December 1 pending checkpoint, not upstream freshness, production skill or PR 142 storage durability.",
+      "No duplicate dispatch, desktop hydration, production publication or storage-migration acceptance was performed."
+    ]
+  },
+  "j21_weekly_science": {
+    "artifact": "model_data/j21_weekly_science_review_20261204.json",
+    "coverage_start_exclusive_utc": "2026-11-27T18:19:21Z",
+    "coverage_end_inclusive_utc": "2026-12-03T15:54:55Z",
+    "included_count": 3,
+    "included_dois": [
+      "10.1016/j.jhydrol.2026.136598",
+      "10.3389/fmars.2026.1970245"
+    ],
+    "authoritative_report": "2026 Chesapeake Bay Dead Zone Report Card",
+    "disposition": "THREE_SUBSTANTIVE_ITEMS_DOUBLE_CHECKED_PREDICTIVE_GAIN_NOT_MEASURED",
+    "daily_executive_brief": {
+      "task_id": "6a9a258744dc8191b9e2c6b777a9b2f5",
+      "target_edition": "2026-12-04T08:45:00-06:00",
+      "status": "HANDOFF_READY"
+    }
+  },
+  "cross_cutting_disposition": {
+    "production_change": false,
+    "new_label_or_control": false,
+    "new_model_skill": false,
+    "new_task_or_schedule": false,
+    "outreach_or_spend": false,
+    "owner_action_required": false
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "schema": "jubilee_weekly_science_review/v1",
+  "stable_id": "J21-SCIENCE-REVIEW-20261204",
+  "generated_at_utc": "2026-12-03T15:54:55Z",
+  "coverage": {
+    "window_start_exclusive_utc": "2026-11-27T18:19:21Z",
+    "window_end_inclusive_utc": "2026-12-03T15:54:55Z",
+    "timezone": "America/Chicago",
+    "basis": "Incremental Friday review after the 2026-11-27 durable J21 receipt; DOI and normalized-title deduplication against prior J21 artifacts and the current repository.",
+    "coverage_through_utc": "2026-12-03T15:54:55Z"
+  },
+  "ownership": {
+    "scientific_owner": "Jubilee Model Research & Calibration",
+    "coordinator": "Jubilee Dot",
+    "publication_owner": "Daily Executive Brief",
+    "publication_task_id": "6a9a258744dc8191b9e2c6b777a9b2f5",
+    "target_edition": "2026-12-04T08:45:00-06:00",
+    "silent_specialist": true
+  },
+  "search_protocol": {
+    "topics": [
+      "coastal and estuarine hypoxia",
+      "bottom-water oxygen loss",
+      "river loading and estuarine oxygen response",
+      "transport, retention and mixing",
+      "environmental indicators available before the 21:00 Central forecast gate",
+      "fish-event and shoreline-event prediction"
+    ],
+    "inclusion": "Original scientific paper or authoritative research report newly published or newly available after the prior coverage boundary, with enough primary-source detail to assess measured results, uncertainty, transferability and a bounded offline test.",
+    "exclusion": "Items outside the incremental window, news-only summaries without a primary report, publications already present in the source registry, and work without a sufficiently direct dissolved-oxygen, hypoxia or estuarine-process endpoint.",
+    "verification": "Each inclusion was checked against its primary publisher or institutional report and a second publisher, DOI-indexed, bibliographic or independent agency source where available.",
+    "count_included": 3,
+    "quota_policy": "UP_TO_THREE_NO_PADDING"
+  },
+  "publications": [
+    {
+      "rank": 1,
+      "title": "Small floods, not large ones, drive oxygen decline in a subtropical estuary via hydro-biogeochemical coupling",
+      "authors": [
+        "Dan Yu",
+        "Minxiang Zhu",
+        "Qihui Zheng",
+        "Peng Cheng",
+        "Yik-Lam Poon",
+        "Yiqi Yu",
+        "Xiyu Zhang",
+        "Shaobin Li",
+        "Nengwang Chen"
+      ],
+      "lead_institution": "Xiamen University, State Key Laboratory of Marine Environmental Science",
+      "publication_date": "2026-12-01",
+      "journal": "Journal of Hydrology",
+      "volume": "681 Part A",
+      "article_number": "136598",
+      "doi": "10.1016/j.jhydrol.2026.136598",
+      "primary_url": "https://doi.org/10.1016/j.jhydrol.2026.136598",
+      "publisher_url": "https://www.sciencedirect.com/science/article/abs/pii/S0022169426016951",
+      "access_status": "PUBLISHER_ABSTRACT_HIGHLIGHTS_AND_PARTIAL_TEXT",
+      "classification": "PEER_REVIEWED_ORIGINAL_ONE_YEAR_MULTI_METHOD_ESTUARY_STUDY",
+      "validation_status": "AUTHOR_REPORTED_SINGLE_DAM_REGULATED_SUBTROPICAL_ESTUARY_NOT_EXTERNALLY_VALIDATED_FOR_MOBILE_BAY",
+      "observational_coverage": {
+        "system": "Jiulong River-estuary continuum",
+        "period": "2023",
+        "flood_events": {
+          "small": 5,
+          "large": 4
+        },
+        "methods": [
+          "high-frequency monitoring",
+          "biodegradation incubations",
+          "stable-isotopic and optical dissolved-organic-carbon tracing",
+          "hydrodynamic modeling"
+        ]
+      },
+      "measured_results": [
+        "Small floods were defined as 310 to less than 1,030 cubic metres per second peak flow and produced a net dissolved-oxygen decline of 3% to 17% across five events.",
+        "The small-flood pathway included phytoplankton-derived dissolved organic carbon with a bioavailable fraction up to 39% and chlorophyll-a increases of 2.3- to 10.8-fold.",
+        "Large floods at or above 1,030 cubic metres per second produced a net dissolved-oxygen increase of 1% to 8% across four events; the authors attribute the contrast to more refractory terrestrial carbon, higher turbidity, stronger mixing and shorter residence time."
+      ],
+      "evidence_quality": "Strong mechanistic triangulation across nine floods and multiple measurement types, but one regulated monsoon estuary and one year; the magnitude thresholds and pathways are system-specific.",
+      "limitations": [
+        "The study does not observe Mobile Bay, the Eastern Shore, a shoreline Jubilee, a biological aggregation or a predawn event.",
+        "The reported discharge thresholds cannot be transferred to Alabama watersheds without local hydrology, residence-time, stratification and carbon-source validation.",
+        "The study is not an external or out-of-sample forecast validation, and the publisher access available at this checkpoint was not a fully extracted article.",
+        "Flood magnitude, dissolved-organic-carbon source, bloom response, mixing and residence time are interacting mechanisms; discharge alone is not a monotonic oxygen predictor."
+      ],
+      "potential_local_lead_time": "Potentially hours to several days through issue-time river flow, antecedent flow and hydrodynamic residence indicators, but no Mobile Bay lead time is measured.",
+      "mobile_bay_implications": [
+        "Do not assume larger runoff always means more oxygen loss; locally test magnitude-by-retention and magnitude-by-bloom interactions.",
+        "Keep the already tested river features at zero production weight until local bottom-oxygen, transport and independently documented shoreline outcomes support incremental value."
+      ],
+      "offline_test": {
+        "question": "Do pre-cutoff flow magnitude, antecedent flow and a locally defensible retention or stratification interaction improve the existing baseline beyond direct oxygen-loading features?",
+        "required_data": [
+          "as-issued river-flow and rainfall inputs available by 21:00 Central",
+          "depth-qualified local or regional bottom dissolved oxygen with QA",
+          "independently documented Jubilee outcomes and matched dawns with observation effort",
+          "locally relevant transport or residence-time proxy"
+        ],
+        "holdout": "Hold out whole seasons and complete event clusters; preserve UNKNOWN dawns and prohibit post-event reports from forecast inputs.",
+        "success_metric": "Fewer verified false alerts at equal verified-event recall, with improved Brier score or log loss on shared eligible site-mornings and no material increase in abstentions.",
+        "production_eligibility": "ZERO_WEIGHT_PENDING_LOCAL_OUT_OF_SAMPLE_VALIDATION"
+      },
+      "source_checks": [
+        {
+          "source": "ScienceDirect publisher record",
+          "checked_at_utc": "2026-12-03T15:40:00Z",
+          "verified": [
+            "title",
+            "authors",
+            "DOI",
+            "event counts",
+            "flow thresholds",
+            "methods",
+            "chlorophyll and carbon results",
+            "dissolved-oxygen response ranges"
+          ]
+        },
+        {
+          "source": "Independent DOI and bibliographic metadata plus author-affiliation records",
+          "checked_at_utc": "2026-12-03T15:48:00Z",
+          "verified": [
+            "publication date",
+            "journal volume and article number",
+            "lead-group affiliation"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Chesapeake Bay's 2026 dead zone among smallest on record",
+      "report_name": "2026 Chesapeake Bay Dead Zone Report Card",
+      "authors_or_institutions": [
+        "William & Mary's Virginia Institute of Marine Science and Batten School of Coastal & Marine Sciences",
+        "FlowWest"
+      ],
+      "publication_date": "2026-11-30",
+      "primary_url": "https://www.vims.edu/newsandevents/topstories/2026/2026-chesapeake-bay-dead-zone-report-card.php",
+      "data_product_url": "https://www.vims.edu/research/products/cbefs/hypoxic-volume/",
+      "independent_monitoring_url": "https://eyesonthebay.dnr.maryland.gov/eyesonthebay/hypoxia.cfm",
+      "access_status": "OPEN_INSTITUTIONAL_REPORT_AND_LIVE_METHOD_PAGE_WITH_INDEPENDENT_STATE_MONITORING_COMPARISON",
+      "classification": "AUTHORITATIVE_ANNUAL_MODEL_BASED_HYPOXIA_REPORT_WITH_OBSERVATIONAL_COMPARATOR",
+      "validation_status": "MODEL_AND_MONITORING_ESTIMATES_LARGELY_CONSISTENT_FOR_ONE_YEAR_NOT_A_SHORELINE_EVENT_FORECAST",
+      "observational_coverage": {
+        "system": "Chesapeake Bay",
+        "comparison_period": "model hindcast record from 1985 through 2025 compared with 2026",
+        "model_metric": "daily volume below 2 mg/L, summarized as peak volume, duration and total annual hypoxic volume",
+        "observational_comparator": "Maryland Department of Natural Resources cruise-based dissolved-oxygen assessment"
+      },
+      "measured_results": [
+        "CBEFS estimated a 2026 maximum daily hypoxic volume of 8.3 cubic kilometres, average summer volume of 4.3 cubic kilometres, duration of 97 days and total annual volume-duration of 533 plus or minus 69 cubic-kilometre days.",
+        "Peak size and annual severity ranked among the lowest 10% since 1985, while duration ranked among the shortest 20%.",
+        "The spring nutrient-load forecast was 530 cubic-kilometre days versus the retrospective weather-driven CBEFS estimate of 533, a difference below 1% for this season.",
+        "The separate Maryland monitoring assessment reported a seasonal average of 0.72 cubic miles versus a 0.93 historical average, 22% lower and sixth best in its 42-year record."
+      ],
+      "evidence_quality": "Long-running model and monitoring programs with an explicit seasonal forecast and a separately operated observational comparator; the close annual result is one-year aggregate agreement and neither method directly measures total Bay-wide hypoxic volume.",
+      "limitations": [
+        "The endpoint is whole-bay seasonal hypoxic volume, not a local predawn bottom-oxygen trace or independently documented shoreline Jubilee.",
+        "The close 530-versus-533 agreement is not proof of local timing, spatial extent, biological detectability or transfer to Mobile Bay.",
+        "Cruise timing can affect observed-volume estimates; the Maryland report notes that September sampling around a nor'easter complicates comparison.",
+        "Chesapeake stratification, bathymetry, tributary loading and restoration history differ from Mobile Bay."
+      ],
+      "potential_local_lead_time": "Seasonal loading may provide weeks to months of background-risk information; weather-driven mixing changes on shorter timescales, but no Mobile Bay or 21:00-to-dawn Jubilee lead time is established.",
+      "mobile_bay_implications": [
+        "Separate slow oxygen-loading state from short-horizon mixing and transport rather than forcing either into a single monotonic predictor.",
+        "Use independent observed oxygen and shoreline outcomes to test a seasonal risk prior; do not treat whole-bay hypoxia as a Jubilee label."
+      ],
+      "offline_test": {
+        "question": "Does a preregistered seasonal loading state improve calibrated Jubilee risk when combined with issue-time local mixing and transport indicators?",
+        "required_data": [
+          "as-of nutrient or flow loading series",
+          "depth-qualified oxygen observations with release-time provenance",
+          "issue-time wind and transport inputs",
+          "independently verified events and matched observed dawns"
+        ],
+        "holdout": "Hold out complete seasons and event clusters; report seasonal oxygen prediction separately from Jubilee-event prediction.",
+        "success_metric": "Improved out-of-season Brier score or log loss and fewer verified false alerts at equal verified-event recall, without converting unknown dawns into negatives.",
+        "production_eligibility": "METHOD_CONTEXT_ONLY_PENDING_LOCAL_VALIDATION"
+      },
+      "source_checks": [
+        {
+          "source": "VIMS annual report and CBEFS hypoxic-volume product",
+          "checked_at_utc": "2026-12-03T15:42:00Z",
+          "verified": [
+            "publication date",
+            "rankings",
+            "2026 volume and duration metrics",
+            "530 and 533 cubic-kilometre-day comparison",
+            "model-method and direct-measurement limitations"
+          ]
+        },
+        {
+          "source": "Maryland Department of Natural Resources 2026 hypoxia assessment",
+          "checked_at_utc": "2026-12-03T15:47:00Z",
+          "verified": [
+            "42-year monitoring context",
+            "0.72 versus 0.93 cubic-mile seasonal average",
+            "22% below historical average",
+            "sixth-best ranking",
+            "September storm-timing caveat"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Summer-autumn variability in alkaline phosphatase activity and alkaline phosphatase-hydrolyzable phosphorus in Jinhae Bay, Korea",
+      "authors": [
+        "Seungjin An",
+        "Peijin Lee",
+        "Woojoo Shin",
+        "Hayoung Kim",
+        "Jiyoung Lee",
+        "Sung-Eun Park",
+        "Dong-Hun Lee",
+        "Taejin Kim",
+        "Seok Jin Oh"
+      ],
+      "institutions": [
+        "Pukyong National University",
+        "National Institute of Fisheries Science, Republic of Korea"
+      ],
+      "publication_date": "2026-12-02",
+      "journal": "Frontiers in Marine Science",
+      "volume": "13",
+      "article_number": "1970245",
+      "doi": "10.3389/fmars.2026.1970245",
+      "primary_url": "https://doi.org/10.3389/fmars.2026.1970245",
+      "full_text_url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1970245/pdf",
+      "access_status": "OPEN_FULL_TEXT",
+      "classification": "PEER_REVIEWED_ORIGINAL_THREE_SURVEY_VERTICAL_BIOGEOCHEMICAL_STUDY",
+      "validation_status": "AUTHOR_REPORTED_ONE_BAY_SEASONAL_ASSOCIATIONS_NOT_FORECAST_VALIDATION",
+      "observational_coverage": {
+        "system": "Jinhae Bay, Korea",
+        "survey_dates": [
+          "2024-06-14/15",
+          "2024-08-12/13",
+          "2024-10-11/12"
+        ],
+        "stations": 35,
+        "depths": "surface 0.5 m and bottom 1 m above seabed",
+        "alkaline_phosphatase_subset": "16 stations per survey",
+        "design": "discrete seasonal surveys with CTD dissolved oxygen and laboratory potential-activity assays"
+      },
+      "measured_results": [
+        "Bottom dissolved oxygen ranged from 0.4 to 5.6 mg/L in June and 0.5 to 8.4 mg/L in August; several stations were below 2 mg/L and some August stations were below 0.5 mg/L.",
+        "Low oxygen persisted at some stations in October, while the composition of bottom-water dissolved organic phosphorus shifted toward non-hydrolyzable forms.",
+        "Particulate alkaline phosphatase activity increased as dissolved inorganic phosphorus declined, while dissolved alkaline phosphatase showed a weaker relationship."
+      ],
+      "evidence_quality": "Open full text, explicit station and depth design, and paired physical and nutrient measurements; only three discrete survey windows, with potential activity measured under fixed laboratory conditions rather than in-situ rates.",
+      "limitations": [
+        "The study provides no continuous predawn oxygen trace, event onset, fish behavior or independently documented Jubilee outcome.",
+        "Alkaline-phosphatase measurements were potential activities at a fixed 20 degrees Celsius, not direct in-situ process rates or issue-time forecast inputs.",
+        "Association tests used a small per-period subset and do not establish causality or out-of-sample forecast value.",
+        "Jinhae Bay nutrient regime and seasonal circulation may not transfer to Mobile Bay."
+      ],
+      "potential_local_lead_time": "None operationally established; nutrient-enzyme state may reflect seasonal or multi-day oxygen-demand context, but these variables are not in a verified Mobile Bay issue-time feed.",
+      "mobile_bay_implications": [
+        "Retain nutrient and organic-matter state as a mechanism and measurement-design lead, below direct bottom oxygen, transport and matched biological evidence in priority.",
+        "Preserve surface versus bottom depth and discrete-survey timing; do not infer continuous hypoxic duration from survey minima."
+      ],
+      "offline_test": {
+        "question": "If a depth-matched local nutrient series already exists, does nutrient state add held-out information beyond direct oxygen, temperature and salinity?",
+        "required_data": [
+          "local depth-matched nutrient, oxygen, temperature and salinity observations with QA",
+          "issue-time availability or a clearly retrospective-only designation",
+          "independently verified Jubilee outcomes and matched observation effort"
+        ],
+        "holdout": "Hold out whole seasons or event clusters; keep all retrospective nutrient measurements out of issue-time forecast features unless release timing is proven.",
+        "success_metric": "Incremental held-out Brier score or log-loss improvement and fewer verified false alerts at equal verified-event recall.",
+        "production_eligibility": "LOW_PRIORITY_MECHANISM_LEAD_ZERO_WEIGHT"
+      },
+      "source_checks": [
+        {
+          "source": "Frontiers full text",
+          "checked_at_utc": "2026-12-03T15:38:00Z",
+          "verified": [
+            "title",
+            "authors and institutions",
+            "publication date",
+            "DOI",
+            "survey dates",
+            "station and depth design",
+            "dissolved-oxygen ranges",
+            "laboratory assay conditions and limitations"
+          ]
+        },
+        {
+          "source": "Independent DOI and article metadata record",
+          "checked_at_utc": "2026-12-03T15:46:00Z",
+          "verified": [
+            "journal volume",
+            "article number",
+            "bibliographic identity"
+          ]
+        }
+      ]
+    }
+  ],
+  "cross_cutting_assessment": {
+    "strongest_new_inference": "New evidence strengthens a two-timescale research design: background oxygen loading and carbon or nutrient state should be evaluated separately from short-horizon retention, mixing and transport. It does not show that any new input improves Jubilee prediction.",
+    "highest_value_offline_question": "Whether a locally qualified loading-state by transport-retention interaction adds event-blocked value beyond the frozen forecast baseline while preserving UNKNOWN dawns and issue-time provenance.",
+    "predictive_gain": "NOT_MEASURED",
+    "new_jubilee_label": false,
+    "new_matched_control": false,
+    "new_detection_equivalence": false,
+    "production_change": false,
+    "acquisition_or_paid_experiment": false,
+    "outreach": false,
+    "financial_action": false,
+    "owner_action_required": false,
+    "priority_guardrail": "Compact-JSON biological detection equivalence and provider-side actual billing remain higher-priority unresolved acceptance gates. Wind optimization stays deferred."
+  },
+  "delivery": {
+    "status": "READY_FOR_EXISTING_DAILY_EXECUTIVE_BRIEF",
+    "target_task_id": "6a9a258744dc8191b9e2c6b777a9b2f5",
+    "target_edition": "2026-12-04T08:45:00-06:00",
+    "instruction": "Use one concise Jubilee science subsection. Do not create a separate report or owner action."
+  }
+}
