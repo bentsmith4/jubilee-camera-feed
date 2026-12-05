@@ -1,41 +1,94 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "benchmark_id": "mobile_press_register_1946_1971_aggregate",
   "period": "1946-1971",
+  "aggregate_newspaper_reports_only": 135,
   "aggregate_reported_jubilees": 135,
-  "canonical_individually_dated_events_in_period": 4,
+  "confirmed_ledger_rows_in_period": 8,
+  "resolved_day_ledger_rows": 7,
+  "resolved_unique_event_days": 7,
+  "ambiguous_date_ledger_rows": 1,
+  "ambiguous_event_ids": [
+    "1959-07-point-clear-south-grand-hotel"
+  ],
   "canonical_events": [
+    {
+      "event_id": "1947-06-13-point-clear",
+      "event_date_ct": "1947-06-13",
+      "possible_event_dates_ct": [],
+      "date_status": "resolved_day",
+      "location": "Point Clear (context of second jubilee within a week at Pt. Clear)",
+      "confidence": 0.9
+    },
+    {
+      "event_id": "1947-06-14-point-clear",
+      "event_date_ct": "1947-06-14",
+      "possible_event_dates_ct": [],
+      "date_status": "resolved_day",
+      "location": "Pt. Clear; mayor's pier and nearby beach/surf",
+      "confidence": 0.97
+    },
+    {
+      "event_id": "1950-08-05-north-montrose",
+      "event_date_ct": "1950-08-05",
+      "possible_event_dates_ct": [],
+      "date_status": "resolved_day",
+      "location": "just north of Montrose; Winding Brook near Montrose; reported quarter-mile between Montrose and Daphne",
+      "confidence": 0.97
+    },
+    {
+      "event_id": "1950-09-17-daphne",
+      "event_date_ct": "1950-09-17",
+      "possible_event_dates_ct": [],
+      "date_status": "resolved_day",
+      "location": "Daphne vicinity, including a reported residence approximately one mile south of Daphne",
+      "confidence": 0.97
+    },
     {
       "event_id": "1959-07-point-clear-south-grand-hotel",
       "event_date_ct": "1959-07-07",
+      "possible_event_dates_ct": [
+        "1959-07-07",
+        "1959-07-08"
+      ],
+      "date_status": "ambiguous_multiple_candidate_dates",
       "location": "Point Clear / approximately four miles south of Grand Hotel",
       "confidence": 0.99
     },
     {
       "event_id": "1971-08-07-point-clear-corridor",
       "event_date_ct": "1971-08-07",
+      "possible_event_dates_ct": [],
+      "date_status": "resolved_day",
       "location": "Eastern Shore north and/or south of Great Point Clear",
       "confidence": 0.99
     },
     {
       "event_id": "1971-08-08-point-clear-corridor-major",
       "event_date_ct": "1971-08-08",
+      "possible_event_dates_ct": [],
+      "date_status": "resolved_day",
       "location": "Eastern Shore north and south of Great Point Clear; severe effects south of Great Point Clear",
       "confidence": 0.995
     },
     {
       "event_id": "1971-08-26-north-of-daphne",
       "event_date_ct": "1971-08-26",
+      "possible_event_dates_ct": [],
+      "date_status": "resolved_day",
       "location": "north of Daphne",
       "confidence": 0.995
     }
   ],
-  "individual_record_recovery_fraction_vs_aggregate": 0.02963,
+  "ledger_row_recovery_fraction_vs_aggregate": 0.059259,
+  "resolved_day_recovery_fraction_vs_aggregate": 0.051852,
   "status": "LARGE_HISTORICAL_RECOVERY_GAP",
-  "interpretation": "This fraction measures event-row recovery progress against an aggregate newspaper count. It is not event incidence, recall, sensitivity, or forecast skill.",
+  "interpretation": "The 135 figure is an aggregate newspaper-report count, not 135 canonical event rows. Row and resolved-day fractions are recovery diagnostics only; they are not event incidence, recall, sensitivity, or forecast skill.",
   "priority": "Recover individual 1946-1971 dates, shoreline locations and contemporaneous evidence, with Loesch 1946-1956 primary material first.",
   "guardrails": [
     "Do not manufacture event rows from aggregate counts.",
+    "Keep confirmed occurrence separate from exact-day eligibility.",
+    "Do not use ambiguous candidate dates in date-specific environmental joins.",
     "Do not assume uniform newspaper observation effort over time or shoreline.",
     "Deduplicate multiple stories describing the same Jubilee before admission.",
     "Preserve date/location uncertainty and source independence."

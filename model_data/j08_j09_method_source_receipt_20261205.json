@@ -1,0 +1,153 @@
+{
+  "schema": "jubilee_research_source_method_receipt/v1",
+  "stable_id": "J04-J08-J09-J10-20261205",
+  "generated_at_utc": "2026-12-05T15:52:00Z",
+  "purpose": "One-time December 5 source-locator, method-guard and event-date precision reconciliation in the existing winter Research lanes. Discovery is not ingestion, and date-selection correction is not predictive validation.",
+  "source_readbacks": [
+    {
+      "lane": "J09",
+      "source_id": "mobile_harbor_phase4_dutra_w91278_22_c_0025",
+      "classification": "HISTORICAL_OFFSHORE_WATER_QUALITY_WORKBOOK_LOCATOR_NOT_INGESTED",
+      "award_url": "https://www.war.gov/News/Contracts/Contract/Article/3089546/contracts-for-jul-11-2022/",
+      "reach_url": "https://www.dutragroup.com/portfolio-item/mobile-harbor-deepening-phase-4/",
+      "specification_url": "https://www.sam.usace.army.mil/Portals/46/docs/program_management/MHGRR/Phase_4/22B0003_SPECS.PDF#page=133",
+      "verified_context": {
+        "contract": "The official July 11, 2022 award notice identifies Dutra, Phase 4 of the Mobile Harbor Project and contract W91278-22-C-0025.",
+        "reach": "Dutra describes Middle Bay Channel work from about two miles north of Gaillard Island to about one mile south, with active dredging/shipping context.",
+        "specification_locator": "PDF page 133, section 01 57 20 paragraph 6(i), identifies a twice-daily Excel deliverable for surface, mid-depth and bottom dissolved oxygen, salinity, temperature and pH, together with total depth, sample and dredge coordinates, time, weather and tides. This records the required deliverable, not proof that collection occurred or that a workbook is public."
+      },
+      "actual_rows_or_workbooks_verified": false,
+      "future_release_screen": {
+        "target_window": "August 2023 around the Grand Hotel candidate",
+        "required_fields": [
+          "reported depth and vertical position",
+          "native clocks and time zone",
+          "sample and dredge coordinates",
+          "native units",
+          "quality control",
+          "active dredging context"
+        ]
+      },
+      "guardrails": [
+        "Not equivalent to turbidity reports or Relic Shell observations.",
+        "Offshore physical context only; no shoreline Jubilee label or local oxygen inference.",
+        "No live input, threshold change, outreach or nonpublic retrieval."
+      ]
+    },
+    {
+      "lane": "J09",
+      "source_id": "dwh_diver_357_mobile_bay_2025",
+      "classification": "PUBLICATION_GATED_SURVEY_LEAD_NOT_INGESTED",
+      "programmatic_review_url": "https://gulfspillrestoration.noaa.gov/media/document/2026-programmatic-reviewfinalnovember-2026pdf#page=18",
+      "design_url": "https://www.fws.gov/doiddata/dwh-ar-documents/7404/DWH-ARZ014449.pdf#page=4",
+      "verified_context": {
+        "review_status": "The November 2026 Trustees review states that DIVER 357 field sampling in Mobile Bay was completed in August 2025 and laboratory analyses were still in progress.",
+        "release_limit": "The review does not establish completed sampling at a particular listed point or publish dissolved-oxygen rows.",
+        "planned_nearby_site": "The design lists planned NRDA-113 at 30.45196376, -87.92760406. The earlier actual 2010 EPA NCCA10-1422/UID 1786 coordinate is 30.451983, -87.927733; a haversine check gives 12.54 m. Planned proximity is a lookup lead, not a repeat pair.",
+        "site_cautions": "NRDA-157 is listed under oversamples. NRDA-129 is printed with a positive longitude and requires official GIS confirmation before any spatial use."
+      },
+      "release_acceptance_fields": [
+        "actual sampled identifier and coordinate",
+        "collection clock and time zone",
+        "cast direction",
+        "sample depths and total depth",
+        "dissolved oxygen units",
+        "quality-control fields"
+      ],
+      "guardrails": [
+        "Do not infer actual sampling from the planned design point.",
+        "Do not repeat the 2010 pair or treat proximity as temporal replication.",
+        "No score, label, alert, threshold, outreach or operational admission."
+      ]
+    },
+    {
+      "lane": "J09",
+      "source_id": "epa_pensacola_diel_hypoxia_full_dataset",
+      "classification": "LOWER_PRIORITY_EXTERNAL_OBSERVATION_PROTOCOL_REFERENCE",
+      "catalog_url": "https://catalog.data.gov/dataset/effects-of-biophysical-processes-on-diel-cycling-hypoxia-in-a-subtropical-estuary-full-dat",
+      "doi": "10.23719/1522561",
+      "verified_context": "The EPA catalog exposes a public NetCDF dataset for Pensacola Bay containing continuous water quality, wind, water level, discharge, irradiance, depth-profile water quality and bathymetry.",
+      "bounded_future_check": "Only if it becomes useful in the existing validation harness, verify P5 files, sensor heights, native clocks and flags before comparing the native 15-minute cadence with deterministic 30- and 60-minute subsamples.",
+      "guardrails": [
+        "Not Mobile Bay event evidence or calibration.",
+        "No transfer of a Pensacola result into a local alert threshold.",
+        "No separate task or production change."
+      ]
+    },
+    {
+      "lane": "J10",
+      "source_id": "mobile_bay_wind_current_methods_guard",
+      "classification": "METHOD_INTERPRETATION_GUARD_ONLY",
+      "sources": [
+        "https://pubs.usgs.gov/publication/70018093",
+        "https://repository.library.noaa.gov/view/noaa/23866/noaa_23866_DS1.pdf",
+        "https://gnome.orr.noaa.gov/doc/location_files/mobile_bay_tech.html"
+      ],
+      "verified_context": [
+        "Noble et al. report stratification-dependent, vertically sheared lower-bay currents under combined wind and river forcing.",
+        "Coogan and Dzwonkowski report river discharge as the main seasonal salinity-flux forcing and wind as an important shorter-period modifier, especially under low discharge.",
+        "Meteorological wind direction is a from-direction; a north wind therefore has a southward, down-estuary vector-to direction in the paper's along-channel interpretation.",
+        "The paper's 48-hour forcing treatment remains separate from the local four-hour forecast window.",
+        "WebGNOME prints 3,000-4,000 cubic metres per second as 106-141 cubic feet per second. The correct conversion is approximately 105,944-141,259 cubic feet per second, about one thousand times the printed values."
+      ],
+      "lag_guard": "The published 3.5-day relationship is an upstream-discharge versus mid-bay-current correlation, not a local oxygen lag. The exact study-date USGS tailwater discharge series was not reproduced here; stage and discharge remain distinct and station substitution requires provenance.",
+      "governing_prior_result": "PR 41 held-out failure and already-processed 2016 accessions remain controlling; this receipt does not reopen them.",
+      "guardrails": [
+        "Condition physical interpretation on both river flow and stratification.",
+        "Do not import WebGNOME surface spill-model criteria into Jubilee forecasting.",
+        "No replay, model or threshold change, field work, capture, schedule change or notification."
+      ]
+    }
+  ],
+  "date_precision_correction": {
+    "lane": "J04/J08",
+    "canonical_occurrence_row_changed": false,
+    "ledger_period": "1946-1971",
+    "aggregate_newspaper_reports_only": 135,
+    "confirmed_ledger_rows": 8,
+    "resolved_day_rows": 7,
+    "ambiguous_rows": 1,
+    "ambiguous_event_id": "1959-07-point-clear-south-grand-hotel",
+    "candidate_dates_preserved": [
+      "1959-07-07",
+      "1959-07-08"
+    ],
+    "selector_change": "Date-specific water-quality joins now fail closed for multiple candidate dates or explicit unresolved precision while retaining valid legacy rows that predate the precision field.",
+    "historical_recovery_generator": "Regenerated schema 2.0 distinguishes confirmed ledger rows, resolved days and the 135-report aggregate; output ordering is deterministic.",
+    "wqp_selector_replay": {
+      "source_workflow_run": 46845968069,
+      "artifact_id": 15587481922,
+      "artifact_digest": "sha256:92e1f6ec080225e5d63ae4dfba39973f2570981220ac4dc8aa0c6f0f8a789b75",
+      "normalized_csv_sha256": "8040376e5fdcce4df5c0a60cc4845effc3a30618c7c411ba8d8c343e54534b1c",
+      "normalized_rows": 7794,
+      "eligible_dated_rows_before_after": [18, 17],
+      "temporal_blocks_before_after": [14, 13],
+      "lag_memberships_unchanged": 193,
+      "unique_antecedent_observations_unchanged": 102,
+      "same_day_pairs_unchanged": 3,
+      "geographically_matched_results": 0,
+      "verified_matched_controls": 0
+    },
+    "tests": [
+      "multiple candidate dates are ambiguous",
+      "valid legacy rows without date_precision remain eligible",
+      "event input ordering does not change date-denominator outputs",
+      "recovery status separates aggregate reports, confirmed rows and resolved days",
+      "existing unknown-date quarantine remains active"
+    ],
+    "lunar_two_date_sensitivity_changed": false,
+    "interpretation": "This is a date-eligibility correction using retained data. It is not a provider-data refresh, raw-row result, station match, event skill estimate or production gain."
+  },
+  "cross_cutting_disposition": {
+    "new_jubilee_label": false,
+    "new_matched_control": false,
+    "new_detection_equivalence": false,
+    "new_forecast_skill": false,
+    "new_production_input": false,
+    "production_weight_or_threshold_change": false,
+    "camera_or_schedule_change": false,
+    "outreach_or_spend": false,
+    "owner_action_required": false,
+    "notification_required": false
+  }
+}

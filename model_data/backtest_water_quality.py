@@ -15,6 +15,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
 
+try:
+    from event_date_precision import classify_event_date
+except ModuleNotFoundError:  # package import in the test suite
+    from model_data.event_date_precision import classify_event_date
+
 HERE = Path(__file__).resolve().parent
 LAGS = (1, 3, 7, 14)
 
@@ -59,14 +64,20 @@ def validation_blocks(events):
 def analyze(raw_rows, event_document):
     events = []
     undated_confirmed_event_ids = []
+    ambiguous_confirmed_event_ids = []
     for event in event_document.get('events', []):
-        d = parse_date(event.get('event_date_ct'))
         if event.get('classification') != 'confirmed_jubilee':
             continue
-        if d:
-            events.append({**event, '_date': d})
-        else:
+        date_result = classify_event_date(event)
+        if date_result['date'] is not None:
+            events.append({**event, '_date': date_result['date']})
+        elif date_result['status'] == 'missing_or_invalid_date':
             undated_confirmed_event_ids.append(event.get('event_id'))
+        else:
+            ambiguous_confirmed_event_ids.append(event.get('event_id'))
+    events.sort(key=lambda event: (event['_date'], event.get('event_id') or ''))
+    undated_confirmed_event_ids.sort(key=lambda event_id: event_id or '')
+    ambiguous_confirmed_event_ids.sort(key=lambda event_id: event_id or '')
     unique, excluded, duplicates = {}, defaultdict(int), 0
     for row in raw_rows:
         d, v = parse_date(row.get('sample_date')), as_float(row.get('value'))
@@ -130,11 +141,13 @@ def analyze(raw_rows, event_document):
                         'predictive_validity': 'NOT_ESTABLISHED'})
     blocks = validation_blocks(events)
     return {
-        'schema_version': '2.0', 'generated_at_utc': datetime.now(timezone.utc).isoformat(),
+        'schema_version': '2.1', 'generated_at_utc': datetime.now(timezone.utc).isoformat(),
         'method': 'Strictly pre-event-date exploratory coverage; explicit station mappings; unlabelled background, not verified negatives.',
         'confirmed_events_in_database': len(events),
         'confirmed_event_rows_without_valid_date': len(undated_confirmed_event_ids),
         'confirmed_event_ids_without_valid_date': undated_confirmed_event_ids,
+        'confirmed_event_rows_with_ambiguous_date': len(ambiguous_confirmed_event_ids),
+        'confirmed_event_ids_with_ambiguous_date': ambiguous_confirmed_event_ids,
         'confirmed_events_with_any_water_quality_data': len(event_ids),
         'event_linked_observations_across_tests': memberships,
         'unique_event_linked_observations': len(linked_keys),

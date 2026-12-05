@@ -29,11 +29,16 @@ class UnknownEventDateQuarantineTests(unittest.TestCase):
 
     def test_water_quality_denominator_excludes_unknown_date(self):
         report = wqp.analyze([], self.history)
-        self.assertEqual(report["confirmed_events_in_database"], 18)
+        self.assertEqual(report["confirmed_events_in_database"], 17)
         self.assertEqual(report["confirmed_event_rows_without_valid_date"], 1)
         self.assertEqual(
             report["confirmed_event_ids_without_valid_date"],
             ["2024-08-05-mobile-bay-eastern-shore"],
+        )
+        self.assertEqual(report["confirmed_event_rows_with_ambiguous_date"], 1)
+        self.assertEqual(
+            report["confirmed_event_ids_with_ambiguous_date"],
+            ["1959-07-point-clear-south-grand-hotel"],
         )
 
     def test_lunar_diagnostic_excludes_unknown_date(self):
