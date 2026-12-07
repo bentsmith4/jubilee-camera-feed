@@ -4430,3 +4430,13 @@ Stage: J04_DEC1_DELAYED_NATURAL_RUN_PASS / RAW_BYTES_CHANGED_SORTED_MULTISETS_ID
 - **Controls preserved:** The lunar two-date sensitivity file is byte-unchanged. No label, matched control, detection-equivalence result, forecast skill, probability, weight, threshold, camera, cadence, schedule, field work, acquisition, outreach, spending or owner decision changed.
 
 Stage: HISTORICAL_ROWS_8_RESOLVED_DAYS_7_GRAF_AMBIGUOUS / AGGREGATE_135_REPORTS_NOT_EVENTS / WQP_DATE_SELECTOR_17_ROWS_13_BLOCKS / WQP_HOSTED_ACCEPTANCE_AND_PUBLICATION_PASS / LUNAR_SENSITIVITY_UNCHANGED / PHASE4_WORKBOOK_LOCATOR_NOT_INGESTED / DIVER357_RELEASE_GATED / WIND_DIRECTION_AND_FLOW_GUARDS_RECORDED / ZERO_MATCHED_CONTROLS / NO_PREDICTIVE_GAIN / NO_PRODUCTION_CHANGE / NO_OWNER_ACTION / SILENT_SPECIALIST_RECEIPT.
+
+## J09 — Point Clear tidal-datum provenance guard, December 7, 2026
+
+- **Durable receipt:** `model_data/j09_point_clear_tide_datum_receipt_20261207.json` records the authoritative NOAA CO-OPS datum and epoch metadata for station `8733821` without creating a data input or replay.
+- **Station-specific datum:** NOAA's March 22, 2011 benchmark sheet places local mean sea level `0.238 m` (`0.78 ft`) above MLLW for the `1983-2001` National Tidal Datum Epoch. The short station datum series is December 2010 through January 2011 and is controlled to Dauphin Island station `8735180`. NOAA explicitly distinguishes this local tidal MSL from NAVD88.
+- **Epoch status:** NOAA still uses the `1983-2001` epoch. The replacement is based on `2002-2020` water-level data, and NOAA's current proposed release date for the new products is `2029`; the replacement products are not treated as released.
+- **Join guard:** Every retained height must preserve station/source identity, coordinates, units, vertical datum, datum epoch, observation/prediction/model class, valid time and source timing. Surveyed or modeled elevations require a verified local vertical tie or documented transformation before combination. Missing or conflicting metadata remains `UNKNOWN`; `0.238 m` is not a generic NAVD88 or model offset.
+- **Disposition:** Provenance guard only. No new observation, label, control, replay, source promotion, production input, probability, weight, threshold, cadence, schedule, outreach, spending or owner decision.
+
+Stage: NOAA_8733821_DATUM_AND_EPOCH_VERIFIED / MSL_0_238_M_ABOVE_MLLW_1983_2001 / NAVD88_AND_MODEL_OFFSET_PROHIBITED / NTDE_2002_2020_RELEASE_PROPOSED_2029 / HEIGHT_JOIN_GUARD_RECORDED / NO_REPLAY_OR_SOURCE_PROMOTION / NO_PRODUCTION_CHANGE / NO_OWNER_ACTION / SILENT_SPECIALIST_RECEIPT.

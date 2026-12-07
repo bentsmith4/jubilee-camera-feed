@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "receipt_id": "J09-POINT-CLEAR-TIDE-DATUM-20261207",
+  "verified_at_utc": "2026-12-07T15:53:31Z",
+  "purpose": "Preserve the station-specific tidal-datum and epoch guard for Point Clear height comparisons without admitting a new input, replay, feature, or label.",
+  "station": {
+    "provider": "NOAA National Ocean Service CO-OPS",
+    "station_id": "8733821",
+    "name": "Point Clear, Mobile Bay, AL",
+    "published_station_coordinates": {
+      "latitude_deg_n": 30.48664,
+      "longitude_deg_e": -87.93453
+    },
+    "published_benchmark_sheet_date": "2011-03-22",
+    "benchmark_sheet_url": "https://tidesandcurrents.noaa.gov/benchmarks/8733821.html"
+  },
+  "published_tidal_datum": {
+    "tidal_epoch": "1983-2001",
+    "short_series_period": "2010-12 through 2011-01",
+    "short_series_length_months": 2,
+    "control_tide_station": "8735180 Dauphin Island, Mobile Bay",
+    "reference_datum": "MLLW",
+    "mean_sea_level_above_mllw_m": 0.238,
+    "mean_sea_level_above_mllw_ft": 0.78,
+    "source_lines": "Benchmark sheet identifies MSL=0.238 m, MLLW=0.000 m, epoch 1983-2001; the official feet datum page identifies MSL=0.78 ft relative to MLLW.",
+    "interpretation": "This is a local tidal-datum relationship at station 8733821 for the stated epoch. It is not NAVD88 and is not a generic surveyed-elevation or hydrodynamic-model offset."
+  },
+  "ntde_update": {
+    "official_landing_page": "https://www.tidesandcurrents.noaa.gov/datum-updates/ntde/index.html",
+    "official_faq": "https://tidesandcurrents.noaa.gov/datum-updates/ntde/faq.html",
+    "currently_used_epoch_as_of_verification": "1983-2001",
+    "replacement_data_period": "2002-2020",
+    "proposed_product_release_year": 2029,
+    "status": "PROPOSED_NOT_RELEASED",
+    "guard": "Do not label the 2002-2020 products released or use them as current station datums until NOAA publishes the official update."
+  },
+  "height_join_contract": {
+    "required_fields": [
+      "station_or_source_id",
+      "coordinates_or_spatial_identity",
+      "height_value",
+      "units",
+      "vertical_datum",
+      "datum_epoch",
+      "observation_prediction_or_model_class",
+      "measurement_or_valid_time",
+      "source_publication_or_retrieval_time"
+    ],
+    "survey_or_model_join_requirement": "Require a verified local vertical tie or documented transformation appropriate to both sources before combining a surveyed or modeled elevation with the 8733821 tidal datum.",
+    "missing_or_conflicting_metadata_disposition": "UNKNOWN_DO_NOT_CONVERT_OR_JOIN"
+  },
+  "scientific_disposition": {
+    "source_role": "PROVENANCE_AND_DATUM_GUARD_ONLY",
+    "production_weight": 0,
+    "new_data_rows": 0,
+    "new_event_labels": 0,
+    "new_controls": 0,
+    "replay_performed": false,
+    "source_promoted": false,
+    "forecast_or_threshold_change": false,
+    "cadence_or_schedule_change": false,
+    "outreach_or_financial_action": false
+  }
+}
