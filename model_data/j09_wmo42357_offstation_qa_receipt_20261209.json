@@ -1,0 +1,106 @@
+{
+  "receipt_id": "J09-WMO42357-OFFSTATION-QA-20261209",
+  "created_at": "2026-12-09T15:30:00Z",
+  "scope": "one-pass research-only source QA; no production integration",
+  "incident_source": {
+    "title": "Alabama Buoy: Offline, Recovered and Back on Station",
+    "url": "https://gcoos.org/alabama-buoy/",
+    "published_date": "2025-08-25",
+    "reported_facts": {
+      "first_off_watch_local_date": "2025-08-09",
+      "recovered": "next day; exact time not reported",
+      "reported_back_on_station": "by Friday 2025-08-15; exact time not reported",
+      "reported_location": "about nine miles south of Dauphin Island"
+    }
+  },
+  "alias_deduplication": {
+    "canonical_source_id": "wmo_42357_disl_sofar",
+    "physical_platform": "DISL Sofar Spotter; WMO 42357",
+    "catalog_aliases": [
+      "DISL_Sofar_Spotter",
+      "ioos-station-DISL-Sofar_Spotter",
+      "ioos-station-wmo-42357",
+      "urn:ioos:station:wmo:42357",
+      "42357"
+    ],
+    "independent_source_count": 1
+  },
+  "actual_rows_check": {
+    "dataset_id": "DISL_Sofar_Spotter",
+    "query_url": "https://erddap.gcoos.org/erddap/tabledap/DISL_Sofar_Spotter.csv?time%2Clatitude%2Clongitude%2Cwave_height_1%2Cwave_period_1%2Cwave_direction_1%2Cwave_direction_qc_1_agg&time%3E=2025-08-08T00%3A00%3A00Z&time%3C=2025-08-17T00%3A00%3A00Z",
+    "retrieved_on": "2026-12-09",
+    "payload_sha256": "8898cb52c917183af421efd42bae811965c16a00ebb9874a5d7e1b317eba9492",
+    "rows_excluding_units_row": 203,
+    "first_observed_at": "2025-08-08T00:10:00Z",
+    "last_observed_at": "2025-08-16T23:50:00Z",
+    "reported_coordinate": {
+      "latitude": 30.0921,
+      "longitude": -88.2122,
+      "distinct_pairs_in_rows": 1,
+      "interpretation": "fixed catalog/time-series coordinate; not actual position telemetry"
+    },
+    "utc_date_row_counts": {
+      "2025-08-08": 48,
+      "2025-08-09": 48,
+      "2025-08-10": 31,
+      "2025-08-11": 10,
+      "2025-08-12": 0,
+      "2025-08-13": 0,
+      "2025-08-14": 0,
+      "2025-08-15": 18,
+      "2025-08-16": 48
+    },
+    "largest_gap": {
+      "from": "2025-08-11T15:55:00Z",
+      "to": "2025-08-15T15:15:00Z",
+      "minutes": 5720
+    },
+    "wave_direction_aggregate_qc": {
+      "value_1_rows": 203,
+      "position_implication": "none"
+    },
+    "netcdf_file": {
+      "url": "https://erddap2.gcoos.org/erddap/files/DISL_Sofar_Spotter/gcoos_ioos-station-wmo-42357_2025_08.nc",
+      "bytes": 1314230,
+      "sha256": "854c3484de6f9a29240e232d6d3230209c3c84847a2f918ec4c94d018aab3c91"
+    }
+  },
+  "screening_disposition": {
+    "rule": "hold all rows whose America/Chicago calendar date is 2025-08-09 through 2025-08-15 inclusive",
+    "utc_interval": "[2025-08-09T05:00:00Z, 2025-08-16T05:00:00Z)",
+    "held_rows": 107,
+    "first_held_row": "2025-08-09T05:10:00Z",
+    "last_held_row": "2025-08-16T04:50:00Z",
+    "code": "HOLD_POSITION_UNVERIFIED_INCIDENT_WINDOW",
+    "reason": "exact off-watch and return cutovers are not published; nominal coordinates, freshness and wave QC are not position proof",
+    "outside_window_caveat": "an ordinary catalog row still does not prove position without independent position/health evidence"
+  },
+  "wave_direction_hold": {
+    "status": "HOLD_METADATA_DISPUTED",
+    "reason": "direction convention and operator-to-ERDDAP variable mapping are not independently reconciled; passing aggregate QC does not resolve the convention",
+    "eligible_for_vector_use": false
+  },
+  "ncei_0306000": {
+    "url": "https://www.ncei.noaa.gov/archive/accession/0306000",
+    "station": "Battleship Park / DISL-BSPA / BSPA1",
+    "platform_class": "fixed historical upper-bay station",
+    "location": {
+      "latitude": 30.6826,
+      "longitude": -88.0122
+    },
+    "classification": "historical regional context only; not WMO 42357, shoreline oxygen, Jubilee evidence or an alert input",
+    "dissolved_oxygen_units": "HOLD pending explicit UTC-aligned comparison with matching operator-origin samples and native units/QC",
+    "production_weight": 0
+  },
+  "scientific_disposition": {
+    "new_label": false,
+    "matched_control": false,
+    "shoreline_oxygen": false,
+    "event_evidence": false,
+    "alert_input": false,
+    "production_weight": 0,
+    "schedule_change": false,
+    "notification_change": false,
+    "repeat_default": "stop; reopen only for new original position telemetry or resolved operator metadata"
+  }
+}
