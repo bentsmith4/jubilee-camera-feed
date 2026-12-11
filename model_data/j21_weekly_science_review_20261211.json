@@ -1,0 +1,138 @@
+{
+  "schema": "jubilee_weekly_science_review/v1",
+  "stable_id": "J21-SCIENCE-REVIEW-20261211",
+  "generated_at_utc": "2026-12-11T15:27:38Z",
+  "coverage": {
+    "window_start_exclusive_utc": "2026-12-03T15:54:55Z",
+    "window_end_inclusive_utc": "2026-12-11T15:27:38Z",
+    "timezone": "America/Chicago",
+    "basis": "Incremental Friday review after the December 4 durable receipt; DOI and normalized-title deduplication against prior J21 artifacts and the current repository.",
+    "coverage_through_utc": "2026-12-11T15:27:38Z"
+  },
+  "ownership": {
+    "scientific_owner": "Jubilee Model Research & Calibration",
+    "coordinator": "Jubilee Dot",
+    "publication_owner": "Daily Executive Brief",
+    "publication_task_id": "6a9a258744dc8191b9e2c6b777a9b2f5",
+    "silent_specialist": true
+  },
+  "search_protocol": {
+    "topics": [
+      "coastal and estuarine hypoxia",
+      "bottom-water dissolved oxygen forecasting",
+      "transport, retention, mixing and tidal forcing",
+      "fish-event prediction"
+    ],
+    "verification": "Inclusion checked against two independent bibliographic indexes and against related open primary work from the same research program; limitations and metadata conflicts are retained rather than resolved by inference.",
+    "count_included": 1,
+    "quota_policy": "UP_TO_THREE_NO_PADDING"
+  },
+  "publications": [
+    {
+      "rank": 1,
+      "title": "Tidal modulation of coastal hypoxia in Dangdong Bay, South Korea: A 120-hour deep learning-based early warning system",
+      "authors": [
+        "Kyunghoi Kim",
+        "Sung-Eun Park",
+        "Seongsik Park"
+      ],
+      "author_metadata_note": "SciX/ADS reports Seongsik Park; a secondary ocean-publication index reports Seon-Oh Park. The conflict is unresolved without the publisher record and does not affect the scientific hold.",
+      "institutions": "Article affiliations were not exposed in the accessible abstract. Related open work by the same named research team identifies Pukyong National University and the National Institute of Fisheries Science, but those affiliations are not imputed to this article.",
+      "publication_date": "2026-12",
+      "journal": "Regional Studies in Marine Science",
+      "volume": "104",
+      "article_number": "105657",
+      "doi": "10.1016/j.rsma.2026.105657",
+      "primary_url": "https://doi.org/10.1016/j.rsma.2026.105657",
+      "accessible_index_url": "https://scixplorer.org/abs/2026RSMS..10405657K/abstract",
+      "access_status": "ABSTRACT_AND_BIBLIOGRAPHIC_METADATA_ONLY",
+      "classification": "PEER_REVIEWED_AUTHOR_REPORTED_DEEP_LEARNING_HYPOXIA_FORECAST",
+      "validation_status": "NO_FULL_METHOD_OR_INDEPENDENT_MOBILE_BAY_VALIDATION",
+      "reported_results": [
+        "The authors use harmonically decomposed tide levels in a recursive LSTM with separate fluctuation, depletion and stable-oxygen phases.",
+        "The abstract reports reproduction of semidiurnal dissolved-oxygen oscillations and 120-hour hypoxia prediction accuracy of 78.4%."
+      ],
+      "evidence_quality": "Potentially relevant forecast design from a recurrent-hypoxia coastal bay, but only the abstract is accessible; the denominator, class balance, split design, leakage controls, calibration, false-alert burden, missingness and baseline comparison cannot be verified.",
+      "limitations": [
+        "The outcome is hypoxia at a monitored bay location, not an independently documented shoreline Jubilee or biological aggregation.",
+        "A single accuracy percentage is not sufficient for a rare-event decision system and cannot be compared with Jubilee recall, false-alert burden, Brier score or log loss.",
+        "The abstract does not establish that harmonically reconstructed future tides, phase labels and all covariates were generated strictly as of each forecast issue time.",
+        "Dangdong Bay geometry, tidal dynamics, oxygen sources and aquaculture setting do not establish transfer to Mobile Bay.",
+        "The paper is not a reason to retrain, change thresholds or admit a tide feature."
+      ],
+      "potential_local_lead_time": "Up to five days is author-reported for local hypoxia, but no Mobile Bay or 21:00-to-dawn Jubilee lead time is established.",
+      "mobile_bay_implications": [
+        "Treat phase-aware oxygen modeling as a validation-design lead only after a depth-qualified local oxygen series exists.",
+        "Preserve actual elapsed horizons, UNKNOWN right edges, as-of-safe tide features, complete-season holdout and a frozen threshold before test."
+      ],
+      "offline_test": {
+        "question": "Does a preregistered, as-of-safe tidal-phase representation improve depth-qualified oxygen forecasting and then independently improve Jubilee decisions beyond the frozen baseline?",
+        "required_data": [
+          "depth- and geometry-qualified local dissolved-oxygen observations with native clocks and QC",
+          "as-issued or deterministically reconstructible tide inputs available at the common cutoff",
+          "independently verified Jubilee outcomes and matched dawns with observation effort",
+          "explicit missingness, service and right-edge UNKNOWN flags"
+        ],
+        "holdout": "Freeze features and threshold on train/validation, then hold out whole seasons and complete event clusters; purge labels that depend on future observations.",
+        "success_metric": "Improved Brier score or log loss and fewer verified false alerts at equal verified-event recall on shared eligible site-mornings, with abstentions reported separately.",
+        "production_eligibility": "ZERO_WEIGHT_PENDING_LOCAL_OUT_OF_SAMPLE_VALIDATION"
+      },
+      "source_checks": [
+        {
+          "source": "SciX/ADS bibliographic abstract",
+          "checked_at_utc": "2026-12-11T15:19:00Z",
+          "verified": [
+            "title",
+            "journal",
+            "volume",
+            "article number",
+            "DOI",
+            "December 2026 publication",
+            "phase-separated recursive LSTM",
+            "120-hour and 78.4-percent author-reported claims"
+          ]
+        },
+        {
+          "source": "GOMD publication index plus the research team's open 2025/2026 related tide-informed dissolved-oxygen papers",
+          "checked_at_utc": "2026-12-11T15:24:00Z",
+          "verified": [
+            "title",
+            "journal",
+            "DOI",
+            "research-program continuity"
+          ],
+          "conflict_retained": "third-author name differs between indexes"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "title": "Hydrodynamic controls of hypoxia formation in a shallow inverse estuary: Insights from Kuwait Bay",
+      "doi": "10.1016/j.marpolbul.2026.120381",
+      "reason": "Already included in the November 13 J21 receipt; available online September 18, 2026. Not new this week."
+    },
+    {
+      "title": "A threshold-sensitive framework for tracking Hypoxia recurrence across coastal ecosystems",
+      "reason": "Already included in the November 27 J21 receipt."
+    },
+    {
+      "title": "Improving Coastal Bottom Dissolved Oxygen Forecasting Using Tide-Derived Features with an LSTM-Based Model",
+      "doi": "10.3390/w18091045",
+      "reason": "Published April 28, 2026; useful as related-method verification, not an incremental weekly inclusion."
+    },
+    {
+      "title": "The Relationship Between Carbonate Chemistry, Estuarine Metabolism, and Spring-Neap Tidal Cycles in a Northern Temperate Estuary",
+      "doi": "10.1007/s12237-026-01847-7",
+      "reason": "The main endpoint is carbonate chemistry and shellfish timing; dissolved oxygen is a covariate. Lower direct relevance than the included hypoxia forecast and not used to pad the quota."
+    }
+  ],
+  "disposition": {
+    "new_jubilee_label": false,
+    "matched_control": false,
+    "predictive_gain_measured": false,
+    "production_change": false,
+    "owner_action_required": false,
+    "brief_handoff": "Retain for the next appropriate existing Daily Executive Brief; the December 11 08:45 edition had already run before this checkpoint. No duplicate report or same-day notification."
+  }
+}

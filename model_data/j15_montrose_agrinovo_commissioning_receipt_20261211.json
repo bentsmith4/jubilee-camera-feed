@@ -1,0 +1,101 @@
+{
+  "schema": "jubilee_montrose_sensor_commissioning/v1",
+  "stable_id": "J15-MONTROSE-AGRINOVO-20261211",
+  "generated_at_utc": "2026-12-11T15:27:38Z",
+  "stage": "ONE_PASS_DESIGN_AND_COMMISSIONING_GATE_LOGGED_NOT_PURCHASED_NOT_BENCH_TESTED",
+  "site": "Montrose pier actual sensor bracket",
+  "source_reconciliation": {
+    "issued_quote_found": false,
+    "prototype_receipt_found": false,
+    "mailbox_check": "The September 28, 2026 project thread contains Quinn Smith's DO-110 and Innovasea links and the instruction to check pricing. Searches for Agrinovo, DO-110, EC-110, Montrose sensor, and pier-sensor quote found no issued Agrinovo quote, price, order, prototype, or later hardware revision.",
+    "public_price_status": "CONTACT_FOR_QUOTATION",
+    "supersession_result": "NO_QUOTE_OR_PROTOTYPE_VERIFIED_AS_SUPERSEDING_THE_NAMED_MODELS",
+    "model_revision_result": "DO-110 is publicly documented at Rev 1.2 (October 2026). EC-110's live developer page reports Rev 1.2 (October 2026), while the linked PDF still reports Rev 1.0 (February 2025). EC-120 Rev 2.1 is a newer alternative with float32, resistivity and 4-20 mA, but Agrinovo's comparison presents EC-110 and EC-120 as distinct choices, not a supersession.",
+    "commissioning_consequence": "Resolve the delivered physical model, firmware and exact register-map revision before decoding or writing. The EC-110 live/PDF mismatch is a hold, not permission to select either map by convenience."
+  },
+  "authoritative_public_documents": [
+    {
+      "model": "DO-110",
+      "url": "https://agrinovo.io/datasheets/sensors/AGRINOVO-DO-110_Datasheet.pdf",
+      "revision": "1.2",
+      "revision_date": "2026-10",
+      "factory_modbus_address": 1,
+      "measurement_decode": "four registers from 0x0000; DO and temperature are little-endian float32",
+      "address_write": "function 0x10 at 0x0010; read current address through 0xFF discovery",
+      "salinity_write": "function 0x10 at 0x0062; integer ppt",
+      "write_endurance_or_safe_write_cadence_documented": false
+    },
+    {
+      "model": "EC-110",
+      "pdf_url": "https://agrinovo.io/datasheets/sensors/AGRINOVO-EC-110_Datasheet.pdf",
+      "developer_url": "https://agrinovo.io/developers/ec-110/",
+      "linked_pdf_revision": "1.0 / February 2025",
+      "live_developer_revision": "1.2 / October 2026",
+      "factory_modbus_address": 1,
+      "measurement_decode": "four unsigned 16-bit registers at 0x0000-0x0003; conductivity x10 uS/cm, temperature /10 C, TDS x10 ppm, salinity /10 ppt",
+      "address_write": "function 0x06 at 0x0000; 0xFE discovery only with one device on the bus",
+      "factory_cable_rule": "Do not extend the factory cable",
+      "write_endurance_or_safe_write_cadence_documented": false
+    }
+  ],
+  "bench_gate": {
+    "status": "REQUIRED_BEFORE_SHARED_BUS_OR_FIELD_USE",
+    "steps": [
+      "Power and configure one probe at a time because both factory addresses are 1.",
+      "Assign non-conflicting addresses, read each address back on its own, power-cycle, and read both back again before joining the bus.",
+      "Record physical model, serial and firmware/revision evidence; decode DO-110 and EC-110 only with their own verified revision profile and reject cross-model decoding.",
+      "Log EC measured salinity and timestamp separately from the integer-ppt value and timestamp actually written to DO-110 compensation.",
+      "Declare a maximum source age for each compensation write and flag missing, future-dated, or older source values. Never infer that the measured decimal value was applied.",
+      "Read back the DO compensation value after write and after a power cycle. Because neither reviewed document specifies nonvolatile endurance or a safe repeated-write cadence, block frequent compensation writes until the delivered firmware's persistence and safe cadence are documented or otherwise accepted.",
+      "Verify the EC run fits entirely within the factory cable; no splice or extension is accepted under the EC-110 installation instruction."
+    ],
+    "executable_validator": "model_data/validate_montrose_agrinovo_commissioning.py",
+    "acceptance_evidence": "native request/response bytes, CRC result, model/revision, serial, address before/after, power-cycle readback, decoded values and units, compensation source/applied clocks, cable lengths and operator",
+    "current_result": "NOT_RUN"
+  },
+  "geometry_gate": {
+    "timing": "NEXT_ALREADY_PLANNED_SAFE_VISIT_ONLY",
+    "required": [
+      "timestamp with time zone",
+      "actual Montrose bracket identity",
+      "repeatable fixed reference",
+      "water column at that reference",
+      "sensor-face clearance above bed",
+      "wet/submerged status",
+      "buried/obstructed status"
+    ],
+    "dry_or_buried_disposition": "FLAG_UNKNOWN_AND_INELIGIBLE; never interpret as low dissolved oxygen",
+    "ineligible_proxies": [
+      "rough 1.6-foot home-frontage observation",
+      "regional water-level gauges",
+      "nominal design elevation without direct bracket measurement"
+    ],
+    "current_result": "NOT_MEASURED"
+  },
+  "budget_gate": {
+    "parts_screening_ceiling_usd": 1000,
+    "meaning": "screening ceiling only; not a quote, budget authorization, purchase approval or permission to incur shipping, tax, enclosure, cable, mounting, calibration or labor costs",
+    "verified_delivered_total_usd": null,
+    "status": "NO_QUOTE_NO_APPROVAL"
+  },
+  "test_evidence": {
+    "focused_command": "python -m unittest tests.test_montrose_agrinovo_commissioning -v",
+    "focused_result": "7 passed",
+    "full_discovery_result": "657 tests discovered; all runnable tests outside six environment import errors completed without a failure, with five Windows-only skips",
+    "full_discovery_environment_gaps": [
+      "astral is not installed for one pre-existing dawn-cadence test",
+      "netCDF4 is not installed for five pre-existing NGOFS2 test modules"
+    ],
+    "acceptance_scope": "Focused passes validate deterministic guard logic against synthetic fixtures only; no physical probe, cable run or bracket was tested."
+  },
+  "scientific_and_operational_limits": {
+    "validates_local_low_range_oxygen": false,
+    "validates_alerting": false,
+    "production_weight": 0,
+    "purchase_authorized": false,
+    "field_trip_authorized": false,
+    "outreach_authorized": false,
+    "schedule_changed": false,
+    "standalone_notification": false
+  }
+}
