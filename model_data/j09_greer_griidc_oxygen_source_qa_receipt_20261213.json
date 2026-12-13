@@ -1,0 +1,84 @@
+{
+  "schema": "jubilee_j09_greer_griidc_oxygen_source_qa/v1",
+  "stable_id": "J09-GREER-GRIIDC-OXYGEN-QA-20261212",
+  "owner_request_date_central": "2026-12-12",
+  "executed_at_utc": "2026-12-13T15:43:55Z",
+  "stage": "ONE_PASS_METADATA_ONLY_SYNTHETIC_FIXTURE_ACCEPTED_SOURCE_REMAINS_RESEARCH_ONLY",
+  "primary_source": {
+    "provider": "GRIIDC / Harte Research Institute / CONCORDE",
+    "authors": "Greer, Adam T.; Valerie J. Cruz; Carla Culpepper; Frank J. Hernandez",
+    "title": "Larval fish distributions in relation to diel cycle, bottom water hypoxia, and a thin layer of phytoplankton collected aboard R/V Point Sur cruise PS17_02 (PTS03) in the northern Gulf of Mexico from 2016-07-24 to 2016-07-28",
+    "udi": "R4.x260.000:0129",
+    "doi": "10.7266/B9735RKQ",
+    "url": "https://data.griidc.org/data/R4.x260.000:0129",
+    "published_at_utc": "2021-06-30T21:23:00Z",
+    "declared_files": 4837,
+    "declared_size_mb": 293.96,
+    "archive_downloaded": false,
+    "metadata_only_reason": "The requested source-QA rules are explicitly documented in the public dataset metadata; the full archive is unnecessary for this synthetic guard."
+  },
+  "publisher_metadata_findings": {
+    "raw_oxygen": "The publisher identifies raw O2_MG_PER_L as an erroneous dissolved-oxygen conversion corrected in the R script. A synthetic raw value of 4.2 is therefore rejected despite a plausible magnitude and mg/L field name.",
+    "corrected_interpolated_oxygen": "The publisher identifies 727daynight-interp.csv as interpolated process-study physical data and says its oxygen is correctly converted to mg/L. That clears only the named raw-conversion defect; it remains interpolated and offshore, not a direct nearshore observation.",
+    "longitude": "The publisher says TS_LONGITUDE_DEG equal to zero means GPS is invalid. Zero longitude is ineligible for geographic matching.",
+    "altitude": "The publisher defines ALTITUDE_OK as the binary validity indicator for altitude. ALTITUDE_OK=0 invalidates seabed-distance use even when ALTITUDE_M is numeric.",
+    "clocks": "The metadata includes UTC, UNIX_timestamp, and local Central time described as Central daylight savings time. The validator derives America/Chicago local time from UTC and compares all three; it never applies a fixed CST offset."
+  },
+  "related_source_deduplication": [
+    {
+      "udi": "R4.x260.000:0047",
+      "doi": "10.7266/N7JS9NJR",
+      "authors": "Monty Graham; Frank Hernandez; Kevin Martin",
+      "data_period": "2016-07-24 through 2016-07-30",
+      "oxygen_units": "mg/L",
+      "relationship": "Same R/V Point Sur PS17-02 cruise; not an independent night or cruise replicate."
+    },
+    {
+      "udi": "R4.x260.000:0099",
+      "doi": "10.7266/n7-f91t-7725",
+      "authors": "Alan M. Shiller; Hannah Box; Melissa Gilbert; DongJoo Joung; Virginie Sanial",
+      "data_period": "2016-07-23 through 2016-07-30",
+      "dataset_version": 2,
+      "oxygen_units": "CTD-corrected micromoles per kilogram",
+      "relationship": "Same R/V Point Sur PS17-02 cruise; not an independent night or cruise replicate.",
+      "comparison_gate": "A density-qualified mass/volume conversion is required before comparison with mg/L. Unit labels alone are not interchangeable."
+    }
+  ],
+  "synthetic_fixture_acceptance": {
+    "validator": "model_data/validate_greer_griidc_oxygen_qa.py",
+    "tests": "tests/test_greer_griidc_oxygen_qa.py",
+    "focused_result": "9 tests passed",
+    "related_j09_regression_result": "40 tests passed across the new fixture and four existing J09 evidence, Middle Bay and ship-channel modules",
+    "full_discovery_result": "666 tests discovered; 660 were not environment-import errors, including five expected Windows-only skips; no runnable test failed",
+    "full_discovery_environment_gaps": [
+      "astral is not installed for one pre-existing dawn-cadence test",
+      "netCDF4 is not installed for five pre-existing NGOFS2 test modules"
+    ],
+    "cases": [
+      "raw O2_MG_PER_L=4.2 rejected as publisher-documented erroneous conversion",
+      "publisher-corrected 727daynight-interp.csv oxygen retained as interpolated offshore research data only",
+      "zero longitude rejected for geographic matching",
+      "ALTITUDE_OK=0 rejected for seabed distance despite numeric altitude",
+      "July CDT accepted only when consistent with UTC and UNIX",
+      "fixed CST and mismatched UNIX clocks rejected",
+      "Greer, Graham and Shiller PS17-02 sources deduplicated",
+      "Shiller version 2 micromoles/kg held from mg/L comparison without density"
+    ],
+    "physical_or_archive_rows_tested": 0,
+    "acceptance_scope": "Deterministic metadata guards only; no claim that any archive row is accurate, nearshore, direct, independent, event-matched or available by a forecast cutoff."
+  },
+  "scientific_and_operational_disposition": {
+    "source_class": "HISTORICAL_OFFSHORE_RESEARCH_ONLY",
+    "event_label_eligible": false,
+    "control_label_eligible": false,
+    "predictor_eligible": false,
+    "production_weight": 0,
+    "threshold_changed": false,
+    "production_changed": false,
+    "full_archive_downloaded": false,
+    "outreach_performed": false,
+    "schedule_changed": false,
+    "standalone_notification": false,
+    "reopen_only_if": "A genuinely new original payload or metadata revision answers a specific unresolved row-level QA question without requiring an unbounded archive pull."
+  }
+}
