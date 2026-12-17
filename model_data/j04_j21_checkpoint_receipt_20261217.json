@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-17T15:59:19Z",
+  "checkpoint_date_central": "2026-12-17",
+  "scope": [
+    "J04 natural scheduled WQP acceptance",
+    "J21 weekly science review preparation for December 18, 2026"
+  ],
+  "repository": "bentsmith4/jubilee-camera-feed",
+  "accepted_main": {
+    "commit": "e980c7eea2044c7132e1863eb46aaa864f37c49e",
+    "parent": "8c84f17dfc7a0f84a064df8b0d3a0dc17d32ce8f",
+    "tree": "3cec70a46661fbc45e6a3f342b3042a64a01874e",
+    "commit_time_utc": "2026-12-16T05:01:58Z"
+  },
+  "j04_natural_run": {
+    "workflow": "Water quality ingest and backtest",
+    "run_id": 49722722022,
+    "run_url": "https://github.com/bentsmith4/jubilee-camera-feed/actions/runs/49722722022",
+    "event": "schedule",
+    "source_head": "8c84f17dfc7a0f84a064df8b0d3a0dc17d32ce8f",
+    "started_at_utc": "2026-12-16T05:00:03Z",
+    "completed_at_utc": "2026-12-16T05:02:03Z",
+    "conclusion": "success",
+    "tests": {
+      "count": 702,
+      "elapsed_seconds": 78.538,
+      "conclusion": "pass"
+    },
+    "artifact": {
+      "id": 16965445211,
+      "name": "jubilee-water-quality-32",
+      "size_bytes": 1291259,
+      "digest": "sha256:462ca6c51bd36314504537c3fa8650097ee1b3b83bf64b7e76e30a45ead377c4",
+      "expires_at_utc": "2027-03-16T05:01:58Z"
+    },
+    "publication_commit": "e980c7eea2044c7132e1863eb46aaa864f37c49e",
+    "publication_lineage": "direct child of the scheduled source head",
+    "acceptance": "PASS_NATURAL_SCHEDULED_RUN"
+  },
+  "wqp_delta": {
+    "baseline_generated_at_utc": "2026-12-08T22:23:53.275105+00:00",
+    "current_generated_at_utc": "2026-12-16T05:01:57.024465+00:00",
+    "normalized_rows": {
+      "before": 7794,
+      "after": 7944,
+      "delta": 150
+    },
+    "adem_beach_rows": {
+      "before": 3417,
+      "after": 3567,
+      "delta": 150
+    },
+    "raw_archive": {
+      "before": {
+        "path": "model_data/public_archive/wqp/wqp_adem_beach-results-56327e4606271af8aeead0e598288cfad92787c761efcb864d94aca8f534d78b.csv.gz",
+        "sha256": "56327e4606271af8aeead0e598288cfad92787c761efcb864d94aca8f534d78b",
+        "bytes": 1724342
+      },
+      "after": {
+        "path": "model_data/public_archive/wqp/wqp_adem_beach-results-8a799ed4e9079ec1c308fe4c19f1dd084eb03f148c6bd3dcf2fee2d66ca3f91a.csv.gz",
+        "sha256": "8a799ed4e9079ec1c308fe4c19f1dd084eb03f148c6bd3dcf2fee2d66ca3f91a",
+        "bytes": 1789301
+      },
+      "publisher_hashes_match_filenames": true
+    },
+    "added_rows": {
+      "count": 150,
+      "parameter": "Enterococcus",
+      "unit": "MPN/100mL",
+      "sample_date_min": "2026-01-05",
+      "sample_date_max": "2026-12-02",
+      "sample_time_present_count": 0,
+      "depth_present_count": 0,
+      "station_coordinate_present_count": 150,
+      "station_counts": {
+        "21ALBCH-F_HOPE": 53,
+        "21ALBCH-MAY_DAY": 33,
+        "21ALBCH-ORANGE_ST": 33,
+        "21ALBCH-VOL_AVE": 31
+      }
+    },
+    "parameter_counts": {
+      "enterococcus": {
+        "before": 3417,
+        "after": 3567,
+        "delta": 150
+      },
+      "dissolved_oxygen": {
+        "before": 395,
+        "after": 395,
+        "delta": 0
+      },
+      "salinity": {
+        "before": 222,
+        "after": 222,
+        "delta": 0
+      }
+    },
+    "diagnostic_counts": {
+      "confirmed_events_with_any_temporal_water_quality_data": {
+        "before": 7,
+        "after": 9
+      },
+      "event_linked_memberships_across_lag_tests": {
+        "before": 193,
+        "after": 226
+      },
+      "unique_event_linked_observations": {
+        "before": 102,
+        "after": 112
+      },
+      "same_day_pairs_excluded": {
+        "before": 3,
+        "after": 3
+      },
+      "events_with_explicit_station_mapping": 0,
+      "verified_matched_non_event_count": 0,
+      "formal_results_count": 0
+    },
+    "adjacent_event_overlap": {
+      "event_ids": [
+        "2026-08-29-fairhope-point-clear-multipocket",
+        "2026-08-30-fairhope-north-of-pier-localized"
+      ],
+      "unique_added_rows_shared_by_both_event_lookbacks": 10,
+      "sample_date_counts": {
+        "2026-08-17": 2,
+        "2026-08-19": 3,
+        "2026-08-24": 2,
+        "2026-08-26": 3
+      },
+      "station_counts": {
+        "21ALBCH-F_HOPE": 4,
+        "21ALBCH-ORANGE_ST": 2,
+        "21ALBCH-VOL_AVE": 2,
+        "21ALBCH-MAY_DAY": 2
+      },
+      "interpretation": "The two adjacent confirmed event dates reuse the same ten bacteria observations across overlapping lag windows. They are not independent oxygen evidence, independent event support, geographic matches, controls, or forecast-availability evidence."
+    },
+    "disposition": {
+      "ingest_freshness": "NEW_2026_ADEM_BEACH_ROWS_VERIFIED",
+      "oxygen_freshness": "UNCHANGED",
+      "predictive_validity": "NOT_ESTABLISHED",
+      "production_action": "NO_CHANGE",
+      "guardrail": "Collection date is not result-availability date. Blank clocks and depths, zero explicit event-to-station mappings, and zero verified controls prohibit a skill or local oxygen claim."
+    }
+  },
+  "j21_weekly_science_review": {
+    "coverage_start_exclusive_utc": "2026-12-11T15:34:15Z",
+    "coverage_end_utc": "2026-12-17T15:59:19Z",
+    "search_scope": [
+      "coastal hypoxia",
+      "estuarine dissolved oxygen",
+      "fish-event prediction",
+      "Mobile Bay or comparable estuaries"
+    ],
+    "substantive_inclusions": [],
+    "outcome": "NO_SUBSTANTIVE_NEW_QUALIFYING_ITEM",
+    "quota_padded": false,
+    "screened_not_included": [
+      {
+        "title": "Spatial and hydroclimatic variability in carbon-related water quality indicators in an urban Mediterranean-climate estuary (San Diego Bay, California)",
+        "authors": [
+          "Alyssa Dueñas",
+          "Walter Oechel"
+        ],
+        "publication_date": "2026-12-11",
+        "journal": "Frontiers in Water",
+        "doi": "10.3389/frwa.2026.1963104",
+        "url": "https://doi.org/10.3389/frwa.2026.1963104",
+        "reason": "Boundary-date, upper-two-metre discrete seasonal water-quality survey; no hypoxia event, dawn biology, forecast horizon, or out-of-sample prediction result. It does not materially advance the existing Mobile Bay bottom-oxygen or transport questions."
+      },
+      {
+        "title": "Integrated assessment of spatial and seasonal water-quality variability in the Deeba Triangle, Lake Manzala, Egypt",
+        "authors": [
+          "Yasmine M. Fouad",
+          "Shereen Fahmy",
+          "Abdel-Aziz Khidr",
+          "Ola A. Abu Samak",
+          "Shimaa M. Kteeba",
+          "Wael S. El-Tohamy"
+        ],
+        "publication_date": "2026-12-14",
+        "journal": "Scientific Reports",
+        "doi": "10.1038/s41598-026-77148-7",
+        "url": "https://doi.org/10.1038/s41598-026-77148-7",
+        "reason": "Six-station, one-year spatial and seasonal baseline with dissolved oxygen generally above 7.5 mg/L at the clearer saline stations; no hypoxia episode, event prediction, continuous predawn coverage, or external validation. It is not incremental enough to transfer into a Mobile Bay forecasting test."
+      }
+    ],
+    "deduplicated_prior_items": [
+      "10.1016/j.rsma.2026.105657",
+      "10.1016/j.marpolbul.2026.120381",
+      "10.1016/j.jhydrol.2026.136598",
+      "10.1016/j.ecolind.2026.115859",
+      "10.3389/fmars.2026.1923195"
+    ],
+    "next_step": "Continue the existing Friday obligation; do not create a source, test, or production change merely to fill the quota."
+  },
+  "owner_and_production_disposition": {
+    "new_owner_decision_required": false,
+    "new_event_or_control_label": false,
+    "new_predictor_or_weight": false,
+    "threshold_or_alert_change": false,
+    "camera_or_schedule_change": false,
+    "acquisition_or_paid_call": false,
+    "outreach": false,
+    "financial_action": false,
+    "standalone_notification": false,
+    "reporting_route": "existing Daily Executive Brief"
+  }
+}
