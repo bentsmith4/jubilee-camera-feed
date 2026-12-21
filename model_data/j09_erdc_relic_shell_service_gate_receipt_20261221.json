@@ -1,0 +1,152 @@
+{
+  "receipt_id": "J09-ERDC-RELIC-SHELL-SERVICE-GATE-20261221",
+  "created_at": "2026-12-21T16:07:48Z",
+  "scope": "one-time bounded verification of the August 22, 2024 Relic Shell processed dissolved-oxygen mask; research only",
+  "official_sources": {
+    "report": {
+      "title": "Water quality and sediment dispersal from placement of dredged material over former shell mining beds in Mobile Bay, Alabama",
+      "report_number": "ERDC TR-26-17",
+      "date": "2026-06",
+      "doi": "10.21079/11681/50293",
+      "handle": "11681/50293",
+      "item_uuid": "0d2123a8-dc69-42b7-9267-354130d06e83",
+      "extracted_text_bitstream_uuid": "a1d340ec-046c-4082-b5da-c9bbcb58d1f9",
+      "extracted_text_bytes": 347406,
+      "extracted_text_sha256": "e826f8553b2ae1f588bcb69ef112b7001c46e2996cd0101794bbbdd402318e3f"
+    },
+    "dataset": {
+      "title": "Placement of dredged material over former shell mining beds in Mobile Bay, Alabama - water quality data",
+      "date": "2026-06",
+      "doi": "10.21079/11681/50284",
+      "handle": "11681/50284",
+      "item_uuid": "fcbb1ff6-5bbc-4291-bf8f-cfe86959d2fe",
+      "timeseries_bitstream": {
+        "name": "TimeseriesProcessing.zip",
+        "uuid": "6e89704f-ec9a-49a4-bcdc-7eaa694e556f",
+        "size_bytes": 46503272,
+        "publisher_checksum": {
+          "algorithm": "MD5",
+          "value": "df1961ab046eff7dce74206a87837758"
+        }
+      }
+    }
+  },
+  "bounded_retrieval": {
+    "method": "HTTP range reads plus ZIP central-directory extraction",
+    "downloaded_ranges": [
+      "0-4351089",
+      "17467385-17789545",
+      "45978984-46503271"
+    ],
+    "downloaded_timeseries_bytes": 5197539,
+    "full_archive_downloaded": false,
+    "extracted_files": {
+      "Apd_RS1.csv": {
+        "bytes": 5242561,
+        "sha256": "645222b54104c53e6a0f4e4d94dbe47225db3d09eb008c9d3c05e968fe7fa3fb"
+      },
+      "Apd_RS2.csv": {
+        "bytes": 5284261,
+        "sha256": "768ded062ad8817f9b56f30a10898fbc9337d72799d2e45c68e56134d5f6393e"
+      },
+      "Apd_RS3.csv": {
+        "bytes": 5292725,
+        "sha256": "97dfd99f85cdd750dbbf54cef74bcfc0951e1c03f1883da2f9ab0f87c9f16b21"
+      },
+      "EF-3Day_plots2 Summary.xlsx": {
+        "bytes": 322906,
+        "sha256": "d71f6ab9fc392b154c33ce952bbdb5465cd58cb7aa05a9d7a079f07a307dcf85"
+      },
+      "TS_Plots_Penultimate_Stats_3Day_dates_output.R": {
+        "bytes": 70916,
+        "sha256": "d77804b45a42f4c60f86a70a66430c15328f78e6551518aef7e9c779cfdc7fe0"
+      }
+    }
+  },
+  "publisher_processing_rule": {
+    "source_clock_field": "Date Time UTC",
+    "parser": "lubridate::dmy_hm",
+    "daily_grouping": "UTC calendar date from the parsed source timestamp",
+    "service_dates_2024": {
+      "RS1": "2024-08-21",
+      "RS2": "2024-08-21",
+      "RS3": "2024-08-21"
+    },
+    "high_confidence_sequence": "service date +1 through +3 calendar days, inclusive",
+    "included_utc_dates_for_this_service": [
+      "2024-08-22",
+      "2024-08-23",
+      "2024-08-24"
+    ],
+    "service_date_itself_included": false,
+    "exact_service_time_published": false,
+    "interpretation": "August 22 passes the publisher's explicit processed calendar-date mask at all three stations. Exact elapsed hours since servicing remain unknown because the source publishes service dates, not service clocks."
+  },
+  "august_22_verification": {
+    "raw_cadence": "15 minutes UTC",
+    "rows_per_station": 96,
+    "all_expected_quarter_hours_present": true,
+    "daily_do_mg_l": {
+      "RS1": {
+        "mean": 2.55958333333333,
+        "minimum": 1.07,
+        "maximum": 5.59,
+        "processed_workbook_cells": "DO!B38:C38"
+      },
+      "RS2": {
+        "mean": 5.978125,
+        "minimum": 3.74,
+        "maximum": 7.31,
+        "processed_workbook_cells": "DO!G39:H39"
+      },
+      "RS3": {
+        "mean": 4.09895833333333,
+        "minimum": 2.19,
+        "maximum": 6.3,
+        "processed_workbook_cells": "DO!L38:M38"
+      }
+    },
+    "predawn_clock_crosscheck": {
+      "local_zone": "America/Chicago",
+      "local_window": "[2024-08-22T02:00:00-05:00, 2024-08-22T06:00:00-05:00)",
+      "local_abbreviation": "CDT",
+      "utc_window": "[2024-08-22T07:00:00Z, 2024-08-22T11:00:00Z)",
+      "fixed_cst_used": false,
+      "quarter_hour_rows_per_station": 16,
+      "do_mg_l": {
+        "RS1": {
+          "mean": 2.67875,
+          "minimum": 2.11,
+          "maximum": 3.28
+        },
+        "RS2": {
+          "mean": 6.3225,
+          "minimum": 5.83,
+          "maximum": 6.72
+        },
+        "RS3": {
+          "mean": 2.629375,
+          "minimum": 2.19,
+          "maximum": 3.26
+        }
+      }
+    },
+    "disposition": "PASS_PUBLISHER_CALENDAR_DATE_MASK_WITH_SERVICE_CLOCK_LIMIT"
+  },
+  "scientific_limits": {
+    "classification": "historical regional offshore shell-site context only",
+    "direct_nearshore_observation": false,
+    "point_clear_or_eastern_shore_transfer": false,
+    "live_or_issue_time_availability_verified": false,
+    "jubilee_event_evidence": false,
+    "event_or_control_label": false,
+    "predictor": false,
+    "matched_control": false,
+    "production_weight": 0,
+    "threshold_change": false,
+    "production_change": false,
+    "schedule_or_notification_change": false,
+    "outreach_or_spend": false,
+    "repeat_default": "stop; reopen only if a genuinely new original service log supplies exact service clocks for a specific unresolved elapsed-time question"
+  }
+}
