@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-23T15:26:16Z",
+  "checkpoint_date_central": "2026-12-23",
+  "scope": [
+    "J04 natural scheduled WQP acceptance",
+    "J21 weekly science review preparation for December 25, 2026"
+  ],
+  "repository": "bentsmith4/jubilee-camera-feed",
+  "accepted_main": {
+    "commit": "3ab077c45458cd61bee8203aa34177f4d654af6c",
+    "parent": "5efad9d283484eaaec390b984615ceac8faefe47",
+    "commit_time_utc": "2026-12-22T17:59:46Z",
+    "publication_lineage": "direct child of the scheduled source head"
+  },
+  "j04_natural_run": {
+    "workflow": "Water quality ingest and backtest",
+    "run_id": 51129469579,
+    "run_url": "https://github.com/bentsmith4/jubilee-camera-feed/actions/runs/51129469579",
+    "event": "schedule",
+    "source_head": "5efad9d283484eaaec390b984615ceac8faefe47",
+    "conclusion": "success",
+    "tests": {
+      "count": 702,
+      "elapsed_seconds": 115.123,
+      "conclusion": "pass"
+    },
+    "artifact": {
+      "id": 17578471173,
+      "name": "jubilee-water-quality-33",
+      "size_bytes": 1377057,
+      "digest": "sha256:da6a1f68c938a39b3eccf7d90c3d6c8b675991194ddf7eeffd4a3cc6514e7a36",
+      "expires_at_utc": "2027-03-22T17:57:06Z",
+      "downloaded_digest_verified": true
+    },
+    "publication_commit": "3ab077c45458cd61bee8203aa34177f4d654af6c",
+    "acceptance": "PASS_NATURAL_SCHEDULED_RUN"
+  },
+  "wqp_delta": {
+    "baseline_artifact": {
+      "id": 16965445211,
+      "digest": "sha256:462ca6c51bd36314504537c3fa8650097ee1b3b83bf64b7e76e30a45ead377c4"
+    },
+    "current_artifact": {
+      "id": 17578471173,
+      "digest": "sha256:da6a1f68c938a39b3eccf7d90c3d6c8b675991194ddf7eeffd4a3cc6514e7a36"
+    },
+    "normalized_rows": {
+      "before": 7944,
+      "after": 7944,
+      "delta": 0
+    },
+    "parameter_counts": {
+      "enterococcus": {
+        "before": 3567,
+        "after": 3567,
+        "delta": 0
+      },
+      "dissolved_oxygen": {
+        "before": 395,
+        "after": 395,
+        "delta": 0
+      },
+      "salinity": {
+        "before": 222,
+        "after": 222,
+        "delta": 0
+      }
+    },
+    "raw_archive_comparison": {
+      "provider_row_order_changed": true,
+      "row_count_changed": false,
+      "adem_semantic_row_multiset_equal": true,
+      "adem_sorted_row_sha256": "4fce56118b246ff71d49a2cfb36f85f767b14652fbdaaefd3bce0267bb8dce49",
+      "alabama_water_watch_semantic_row_multiset_equal": true,
+      "alabama_water_watch_sorted_row_sha256": "922d861f4525553b9c2009ec187f664aa39fb20f47247f433b295f9a56b0ecd3"
+    },
+    "normalized_semantic_comparison": {
+      "volatile_fields_excluded": [
+        "observation_id",
+        "raw_response_sha256",
+        "ingested_at_utc"
+      ],
+      "scientific_fields_compared": 37,
+      "semantic_row_multiset_equal": true,
+      "semantic_multiset_sha256": "b8d230fd2246aab019d670c5ca8861945a508c96866aea9b71c381fff8bb7fc5",
+      "interpretation": "All scientific observation fields and multiplicities are unchanged. New raw response hashes and normalized observation identifiers reflect provider row-order and retrieval-provenance changes, not new measurements."
+    },
+    "diagnostic_counts": {
+      "confirmed_events_in_database": 17,
+      "confirmed_event_rows_without_valid_date": 1,
+      "confirmed_event_rows_with_ambiguous_date": 1,
+      "confirmed_events_with_any_temporal_water_quality_data": 9,
+      "event_linked_memberships_across_lag_tests": 226,
+      "unique_event_linked_observations": 112,
+      "conservative_temporal_validation_blocks": 13,
+      "same_day_pairs_excluded": 3,
+      "events_with_explicit_station_mapping": 0,
+      "verified_matched_non_event_count": 0,
+      "formal_results_count": 0
+    },
+    "disposition": {
+      "ingest_freshness": "SUCCESSFUL_NO_SCIENTIFIC_CONTENT_CHANGE",
+      "oxygen_freshness": "UNCHANGED",
+      "predictive_validity": "NOT_ESTABLISHED",
+      "production_action": "NO_CHANGE",
+      "guardrail": "A successful archive refresh and changed payload ordering are not new observations, local oxygen, event evidence, a matched control, forecast availability or predictive skill."
+    }
+  },
+  "j21_weekly_science_review": {
+    "coverage_start_exclusive_utc": "2026-12-17T15:59:19Z",
+    "coverage_end_utc": "2026-12-23T15:26:16Z",
+    "search_scope": [
+      "coastal hypoxia",
+      "estuarine dissolved oxygen",
+      "fish-event prediction",
+      "Mobile Bay or comparable estuaries"
+    ],
+    "substantive_inclusions": [],
+    "outcome": "NO_SUBSTANTIVE_NEW_QUALIFYING_ITEM",
+    "quota_padded": false,
+    "screened_not_included": [
+      {
+        "title": "The Relationship Between Carbonate Chemistry, Estuarine Metabolism, and Spring-Neap Tidal Cycles in a Northern Temperate Estuary",
+        "authors": [
+          "Catherine M. Liberti",
+          "Jeremy M. Testa",
+          "Lawrence M. Mayer",
+          "Joseph E. Salisbury",
+          "Everett J. Rzeszowski",
+          "Damian C. Brady"
+        ],
+        "publication_date": "2026-12-01",
+        "doi": "10.1007/s12237-026-01847-7",
+        "url": "https://doi.org/10.1007/s12237-026-01847-7",
+        "reason": "A December 22 secondary index post was not a new publication. The peer-reviewed paper uses one-metre hourly observations in a well-mixed Maine estuary and studies carbonate chemistry and spring-neap metabolism. It supplies no hypoxia episode, bottom-water transport test, shoreline biology, forecast horizon or out-of-sample event prediction."
+      },
+      {
+        "title": "Microbial community structures are coupled with dissolved organic matter compositions in the subterranean estuary of a high-energy beach",
+        "authors": [
+          "Simone Brick",
+          "Grace A. Abarike",
+          "Janek Greskowiak",
+          "Kojo Amoako",
+          "Martin Koenneke",
+          "Jutta Niggemann",
+          "Bert Engelen et al."
+        ],
+        "publication_date": "2026-12-18",
+        "doi": "10.1038/s41598-026-84711-9",
+        "url": "https://doi.org/10.1038/s41598-026-84711-9",
+        "reason": "Subterranean-estuary porewater microbiome and dissolved-organic-matter study; no estuarine water-column hypoxia event, fish response, forecast validation or Mobile Bay transfer test."
+      }
+    ],
+    "deduplicated_prior_items": [
+      "10.1016/j.rsma.2026.105657",
+      "10.1016/j.marpolbul.2026.120381",
+      "10.1016/j.jhydrol.2026.136598",
+      "10.1016/j.ecolind.2026.115859",
+      "10.3389/fmars.2026.1923195"
+    ],
+    "next_step": "Continue the existing Friday obligation; do not create a source, test or production change merely to fill the quota."
+  },
+  "owner_and_production_disposition": {
+    "new_owner_decision_required": false,
+    "new_event_or_control_label": false,
+    "new_predictor_or_weight": false,
+    "threshold_or_alert_change": false,
+    "camera_or_schedule_change": false,
+    "acquisition_or_paid_call": false,
+    "outreach": false,
+    "financial_action": false,
+    "standalone_notification": false,
+    "reporting_route": "existing Daily Executive Brief",
+    "daily_executive_brief_handoff": {
+      "automation_id": "6a9a258744dc8191b9e2c6b777a9b2f5",
+      "configured_at_utc": "2026-12-23T15:26:08.324425Z",
+      "target_run": "2026-12-25T08:45:00-06:00",
+      "one_time_scope": "DECEMBER 25 ONLY",
+      "readback": "VERIFIED",
+      "prior_prompt_preserved_as_exact_suffix": true,
+      "title_schedule_enabled_state_preserved": true,
+      "new_automation_created": false
+    }
+  }
+}
